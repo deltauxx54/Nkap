@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap - Tableau de Bord</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-container": "#00424f",
+                    "tertiary": "#b4136d",
+                    "outline-variant": "#bcc9cd",
+                    "primary-fixed": "#acedff",
+                    "primary-container": "#06b6d4",
+                    "on-secondary-fixed": "#002113",
+                    "on-primary-fixed": "#001f26",
+                    "on-error": "#ffffff",
+                    "surface-container": "#e9eff1",
+                    "surface-dim": "#d5dbdd",
+                    "outline": "#6d797d",
+                    "on-tertiary-container": "#780047",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#dee3e6",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f5fafc",
+                    "primary": "#00687a",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "background": "#f5fafc",
+                    "surface-container-highest": "#dee3e6",
+                    "on-tertiary-fixed": "#3e0022",
+                    "on-primary": "#ffffff",
+                    "on-background": "#171d1e",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "inverse-primary": "#4cd7f6",
+                    "on-secondary-container": "#00714d",
+                    "surface-tint": "#00687a",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#ecf2f4",
+                    "surface-container-low": "#eff4f7",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "surface": "#f5fafc",
+                    "secondary-container": "#6cf8bb",
+                    "tertiary-container": "#ff79b4",
+                    "on-surface": "#171d1e",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-surface": "#2b3133",
+                    "tertiary-fixed": "#ffd9e4",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-surface-variant": "#3d494c",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e3e9eb",
+                    "secondary": "#006c49"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "container-padding-mobile": "16px",
+                    "container-padding-desktop": "32px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FFFFFF;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-elevation {
+            box-shadow: 0px 4px 20px rgba(71, 85, 105, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface docked full-width top-0 flex justify-between items-center px-container-padding-mobile py-base w-full fixed z-50">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Profile" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional close-up portrait of a young African woman with a warm, confident expression. She is framed against a soft-focus office background with clean, modern architectural lines. The lighting is bright and natural, reflecting a high-trust financial environment. Her skin has a healthy glow, and the overall aesthetic is minimalist, bright, and polished to match a premium fintech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLIXuVc7AkJ1qNNgzJ0_MwQj3e-RkBFDOKWtdvI-Yx6W-Juax1xPGLTq4fh2v5X2w-sOUs7PWOPDy_glquR2NZ-EuOW4ps4SjBRZ2GLjt8uV8PGA0fa00FufIly5MOS7tEaIE411jWdBxvoLWngv-HbDgWpUg_CoDlRuK3oRUk9PIg-VDFD70XhMSLmPzLjFBXaLgGpHteK1z-TpZwJyIqgq0gZsCRKenrUUVM53iAVRBADo2Fe1hQtkRWNx5Z806XvYrS8f_8OYA"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-white rounded-full flex items-center justify-center border border-surface-variant">
+<img alt="CM" class="w-3.5 h-2.5 object-cover rounded-[1px]" data-alt="The national flag of Cameroon featuring its vertical tricolor of green, red, and yellow with a yellow five-pointed star in the center. The flag is rendered with a clean, crisp texture and vibrant colors suitable for a high-quality user interface icon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7AhllTSWUfM2hxxAj6IxfmzAo3UDZJcYK2SHi0e99oAAJWT4uaSqYhqOwaKbb59cFvo5lJxOXrIaG4w94ktHS_LbutHmVf6UJlWs2dhvuicnY1toOmJqBoTOUuf17W3do500T3SyDcFhJWP9WY8gP0G-nr7IvBdJTwUG9341qf4yeeCJDz_RrKw53RjMIEOMSOdCj_z7k5rA6PS__o8JkhyrMtaAs7RNGEo-i-VcsqQAgx5f_j3KO7ZaKFvucf6GNVrxv0vK4QbY"/>
+</div>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary">Nkap</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-tertiary-container" style="color: #EC4899;">notifications</span>
+</button>
+</header>
+<main class="pt-20 pb-24 px-container-padding-mobile flex flex-col gap-stack-lg">
+<!-- Main Balance Card -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#10B981] to-[#059669] p-stack-lg text-white tonal-elevation">
+<div class="relative z-10 flex flex-col gap-1">
+<span class="font-label-md text-label-md opacity-90">Solde Total Épargné</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg">1 250 000</span>
+<span class="font-headline-sm text-headline-sm">FCFA</span>
+</div>
+</div>
+<!-- Decorative atmospheric elements -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -left-4 -bottom-4 w-24 h-24 bg-black/5 rounded-full blur-xl"></div>
+</section>
+<!-- Quick Actions -->
+<section class="flex justify-between items-start pt-stack-sm">
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-surface-container-lowest tonal-elevation flex items-center justify-center text-primary group-active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-[28px]">add_circle</span>
+</div>
+<span class="font-label-md text-label-md text-center max-w-[70px] leading-tight">Créer une tontine</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-surface-container-lowest tonal-elevation flex items-center justify-center text-primary group-active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-[28px]">group_add</span>
+</div>
+<span class="font-label-md text-label-md text-center max-w-[70px] leading-tight">Rejoindre</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-surface-container-lowest tonal-elevation flex items-center justify-center text-primary group-active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-[28px]">qr_code_scanner</span>
+</div>
+<span class="font-label-md text-label-md text-center max-w-[70px] leading-tight">Scanner un QR</span>
+</div>
+</section>
+<!-- Active Tontines Section -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Mes Tontines Actives</h2>
+<button class="text-primary font-label-md text-label-md">Voir tout</button>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Tontine Card 1 -->
+<div class="bg-surface-bright rounded-xl p-stack-md flex flex-col gap-3 border border-surface-container">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">flight</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-md font-semibold">Voyage 2024</h3>
+<p class="font-body-sm text-label-md text-on-surface-variant">Collectif Famille</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-md font-bold text-on-surface">450 000 FCFA</span>
+<p class="font-label-md text-on-surface-variant">/ 1 000 000</p>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="h-full bg-[#10B981] rounded-full transition-all duration-1000" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Tontine Card 2 -->
+<div class="bg-surface-bright rounded-xl p-stack-md flex flex-col gap-3 border border-surface-container">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">home</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-md font-semibold">Épargne Famille</h3>
+<p class="font-body-sm text-label-md text-on-surface-variant">Mensuel</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-md font-bold text-on-surface">800 000 FCFA</span>
+<p class="font-label-md text-on-surface-variant">/ 2 000 000</p>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="h-full bg-[#10B981] rounded-full transition-all duration-1000" style="width: 40%;"></div>
+</div>
+</div>
+<!-- Tontine Card 3 -->
+<div class="bg-surface-bright rounded-xl p-stack-md flex flex-col gap-3 border border-surface-container">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-md font-semibold">Scolarité Septembre</h3>
+<p class="font-body-sm text-label-md text-on-surface-variant">Privé</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-md font-bold text-on-surface">150 000 FCFA</span>
+<p class="font-label-md text-on-surface-variant">/ 300 000</p>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="h-full bg-[#10B981] rounded-full transition-all duration-1000" style="width: 50%;"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container-lowest rounded-t-xl shadow-lg h-16">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-[10px]">Dashboard</span>
+</a>
+<!-- Transfer -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined text-[24px]">swap_horiz</span>
+<span class="font-label-md text-[10px]">Transfer</span>
+</a>
+<!-- Cards -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined text-[24px]">credit_card</span>
+<span class="font-label-md text-[10px]">Cards</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-all duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-label-md text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.bg-surface-bright').forEach(card => {
+            card.classList.add('transition-all', 'duration-500', 'opacity-0', 'translate-y-4');
+            observer.observe(card);
+        });
+
+        // Click ripples effect for quick actions
+        document.querySelectorAll('section button, section .group').forEach(el => {
+            el.addEventListener('mousedown', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                let ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.style.width = '2px';
+                ripple.style.height = '2px';
+                ripple.style.background = 'rgba(0,0,0,0.05)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.transition = 'transform 0.4s ease-out, opacity 0.4s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                el.style.position = 'relative';
+                el.style.overflow = 'hidden';
+                el.appendChild(ripple);
+                
+                requestAnimationFrame(() => {
+                    ripple.style.transform = 'scale(100)';
+                    ripple.style.opacity = '0';
+                });
+                
+                setTimeout(() => ripple.remove(), 400);
+            });
+        });
+    </script>
+</body></html>

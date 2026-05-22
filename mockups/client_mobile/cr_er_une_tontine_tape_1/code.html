@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#dee3e6",
+                    "surface-container": "#e9eff1",
+                    "on-tertiary-fixed": "#3e0022",
+                    "surface-bright": "#f5fafc",
+                    "inverse-on-surface": "#ecf2f4",
+                    "inverse-surface": "#2b3133",
+                    "primary-fixed": "#acedff",
+                    "secondary": "#006c49",
+                    "on-surface": "#171d1e",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-container": "#00424f",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-dim": "#d5dbdd",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#6ffbbe",
+                    "tertiary": "#b4136d",
+                    "on-background": "#171d1e",
+                    "surface-container-high": "#e3e9eb",
+                    "tertiary-container": "#ff79b4",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "primary-container": "#06b6d4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "on-primary-fixed": "#001f26",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#00687a",
+                    "surface-variant": "#dee3e6",
+                    "secondary-container": "#6cf8bb",
+                    "outline": "#6d797d",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00714d",
+                    "background": "#f5fafc",
+                    "primary": "#00687a",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "outline-variant": "#bcc9cd",
+                    "tertiary-fixed": "#ffd9e4",
+                    "surface-container-low": "#eff4f7",
+                    "surface": "#f5fafc",
+                    "on-tertiary-container": "#780047",
+                    "on-secondary-fixed": "#002113",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#3d494c",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#4cd7f6",
+                    "emerald-brand": "#10B981"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "gutter": "16px",
+                    "base": "8px",
+                    "container-padding-mobile": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px",
+                    "container-padding-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #FFFFFF;
+            color: #3d494c;
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 20px rgba(71, 85, 105, 0.05);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        input:focus, select:focus {
+            outline: none !important;
+            box-shadow: 0 0 0 2px #10B981 !important;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md antialiased min-h-screen pb-32">
+<!-- Top AppBar (JSON Blueprint Mapping) -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-gutter h-16 bg-surface shadow-sm">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors active:scale-95 duration-100 ease-in-out">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Nkap</h1>
+</div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container text-label-md font-bold">
+                AP
+            </div>
+</div>
+</header>
+<main class="pt-20 px-4 max-w-md mx-auto">
+<!-- Progress Indicator -->
+<div class="mt-4 mb-8">
+<div class="flex justify-between items-end mb-2">
+<p class="font-headline-sm text-headline-sm text-on-surface">Créer une Tontine</p>
+<span class="text-label-md font-label-md text-on-surface-variant">Étape 1 sur 3</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-emerald-brand w-1/3 transition-all duration-500 ease-out rounded-full"></div>
+</div>
+</div>
+<section class="space-y-8">
+<!-- Step Title -->
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Paramètres de base</h2>
+<p class="text-body-sm text-on-surface-variant mt-1">Définissez les fondations de votre cercle d'épargne.</p>
+</div>
+<!-- Tontine Type Toggle -->
+<div class="space-y-3">
+<label class="text-label-md font-label-md uppercase tracking-wider text-on-surface-variant">Type de Tontine</label>
+<div class="flex p-1 bg-surface-container rounded-xl w-full">
+<button class="flex-1 py-3 px-4 rounded-lg text-body-sm font-semibold transition-all bg-surface-container-lowest text-on-surface shadow-sm" id="type-privee" onclick="selectType('privee')">
+                        Privée
+                    </button>
+<button class="flex-1 py-3 px-4 rounded-lg text-body-sm font-semibold transition-all text-on-surface-variant" id="type-publique" onclick="selectType('publique')">
+                        Publique
+                    </button>
+</div>
+<p class="text-body-sm text-primary italic" id="type-desc">Seules les personnes invitées peuvent rejoindre.</p>
+</div>
+<!-- Amount Input -->
+<div class="space-y-3">
+<label class="text-label-md font-label-md uppercase tracking-wider text-on-surface-variant" for="amount">Montant de la part (FCFA)</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 px-4 text-headline-sm font-headline-sm text-on-surface placeholder:text-outline-variant transition-all" id="amount" placeholder="Ex: 50 000" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">XAF</span>
+</div>
+</div>
+<!-- Frequency Select -->
+<div class="space-y-3">
+<label class="text-label-md font-label-md uppercase tracking-wider text-on-surface-variant" for="freq">Fréquence des cotisations</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border-none rounded-xl py-4 px-4 text-body-md font-semibold text-on-surface transition-all" id="freq">
+<option value="mensuel">Mensuel</option>
+<option value="hebdomadaire">Hebdomadaire</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Rules Section -->
+<div class="space-y-4 pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Règles de Retard</h3>
+</div>
+<div class="space-y-3">
+<label class="text-label-md font-label-md uppercase tracking-wider text-on-surface-variant">Gestion des impayés</label>
+<div class="space-y-3">
+<label class="flex items-center p-4 rounded-xl border-2 border-surface-container-high bg-surface-container-lowest cursor-pointer transition-all hover:bg-surface-container-low">
+<input checked="" class="w-5 h-5 text-emerald-brand focus:ring-emerald-brand border-outline-variant" name="rule" type="radio" value="amende"/>
+<div class="ml-4">
+<span class="block text-body-md font-semibold text-on-surface">Amende immédiate (10%)</span>
+<span class="block text-body-sm text-on-surface-variant">Pénalité fixe pour tout retard constaté.</span>
+</div>
+</label>
+<label class="flex items-center p-4 rounded-xl border-2 border-surface-container-high bg-surface-container-lowest cursor-pointer transition-all hover:bg-surface-container-low">
+<input class="w-5 h-5 text-emerald-brand focus:ring-emerald-brand border-outline-variant" name="rule" type="radio" value="retenue"/>
+<div class="ml-4">
+<span class="block text-body-md font-semibold text-on-surface">Retenue à la source</span>
+<span class="block text-body-sm text-on-surface-variant">Prélèvement auto sur le prochain tour.</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Order Section -->
+<div class="space-y-4 pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">reorder</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Ordre de Passage</h3>
+</div>
+<div class="space-y-3">
+<label class="text-label-md font-label-md uppercase tracking-wider text-on-surface-variant" for="order">Attribution des tours</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low border-none rounded-xl py-4 px-4 text-body-md font-semibold text-on-surface transition-all" id="order">
+<option value="admin">Défini par l'Admin</option>
+<option value="aleatoire">Aléatoire</option>
+<option value="encheres">Système d'Enchères</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Visual Decorative Card -->
+<div class="relative overflow-hidden rounded-2xl bg-primary-container/10 p-6 flex items-center gap-4 mt-8">
+<div class="flex-1">
+<h4 class="text-body-md font-bold text-on-primary-container">Confiance et Sécurité</h4>
+<p class="text-body-sm text-on-primary-container/80">Vos tontines sont protégées par le système de garantie Nkap.</p>
+</div>
+<div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Action -->
+<div class="fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-md px-4 py-6 z-50">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-emerald-brand text-white py-4 rounded-xl font-headline-sm text-headline-sm shadow-lg shadow-emerald-brand/20 active:scale-95 transition-transform">
+                Suivant
+            </button>
+</div>
+</div>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 -z-10 opacity-10">
+<img class="w-64 h-64 object-cover blur-3xl" data-alt="A sophisticated abstract background featuring soft fluid shapes in shades of emerald green and soft cyan. The composition is minimalist and airy, evoking a sense of calm and financial growth. Soft lighting creates gentle gradients across the pristine white base, perfectly aligning with a modern fintech aesthetic that feels organized and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4LozSFutcLqJcT82dpIfo5LoxGXfh45ty5WrpZ0vGXyvoHTKPQeK5Fi4T3k69m0AEdcLaE2FSzjN3cDBO1LY9395suR4zNKcybW2E9RuaoOPADio2gw7vOSu63Xv4QkXhqMX1eVjM1saE3JOETlBBFE939xYkE3zmJlzAk3by1gE53oI_bIFYuP9-hhkpnktNEQuOzgNMVlhT9oGFV8qPGE44ufApH00LtSsIBP42DdgpG9bEz6sgkmtmb8h5LRqPlQ3xidQLz-Y"/>
+</div>
+<script>
+        function selectType(type) {
+            const priveeBtn = document.getElementById('type-privee');
+            const publiqueBtn = document.getElementById('type-publique');
+            const desc = document.getElementById('type-desc');
+
+            if (type === 'privee') {
+                priveeBtn.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-on-surface');
+                priveeBtn.classList.remove('text-on-surface-variant');
+                publiqueBtn.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-on-surface');
+                publiqueBtn.classList.add('text-on-surface-variant');
+                desc.innerText = "Seules les personnes invitées peuvent rejoindre.";
+                desc.classList.remove('text-secondary-fixed-dim');
+                desc.classList.add('text-primary');
+            } else {
+                publiqueBtn.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-on-surface');
+                publiqueBtn.classList.remove('text-on-surface-variant');
+                priveeBtn.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-on-surface');
+                priveeBtn.classList.add('text-on-surface-variant');
+                desc.innerText = "Tout utilisateur de Nkap peut demander à rejoindre.";
+                desc.classList.remove('text-primary');
+                desc.classList.add('text-secondary');
+            }
+        }
+
+        // Pulse effect for the primary button on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.querySelector('button.bg-emerald-brand');
+            btn.classList.add('animate-pulse');
+            setTimeout(() => btn.classList.remove('animate-pulse'), 2000);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Nkap - Marketplace de Tontines</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#00687a",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bcc9cd",
+                        "on-surface": "#171d1e",
+                        "surface-bright": "#f5fafc",
+                        "outline": "#6d797d",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#3d494c",
+                        "on-background": "#171d1e",
+                        "tertiary-fixed": "#ffd9e4",
+                        "surface-tint": "#00687a",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-dim": "#d5dbdd",
+                        "on-secondary-container": "#00714d",
+                        "secondary": "#006c49",
+                        "on-tertiary-container": "#780047",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dee3e6",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#acedff",
+                        "primary-container": "#06b6d4",
+                        "on-tertiary-fixed": "#3e0022",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "surface-container-high": "#e3e9eb",
+                        "background": "#ffffff",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#001f26",
+                        "tertiary-container": "#ff79b4",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#4cd7f6",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#b4136d",
+                        "surface-container": "#e9eff1",
+                        "surface-container-low": "#eff4f7",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-container": "#00424f",
+                        "surface": "#f5fafc",
+                        "inverse-on-surface": "#ecf2f4",
+                        "on-tertiary-fixed-variant": "#8c0053",
+                        "inverse-surface": "#2b3133",
+                        "surface-variant": "#dee3e6",
+                        "tertiary-fixed-dim": "#ffb0cd",
+                        "soft-slate": "#475569"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "8px",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "16px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-padding-desktop": "32px",
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "label-md": ["Inter"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #475569; /* Soft Slate */
+        }
+        .bento-card {
+            box-shadow: 0px 4px 20px rgba(71, 85, 105, 0.05);
+            transition: transform 0.2s ease;
+        }
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background pb-24">
+<!-- Top Bar Component -->
+<header class="w-full top-0 sticky z-40 bg-background">
+<div class="flex items-center justify-between px-container-padding-mobile py-base w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<img alt="Nkap Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uiNVCLjgQIixXxzfjmAHhIGg_3Nf3v9dawnkjI-brZB8pVs7j6crG4DT_2egG_6dnGCW0ULOOxFFYzYnh5wc5jRjoiRFU1SiPhFkhv1iB34Mfbp912HdAhxAspttrWvKWGF2nEkJ8W7knfstjJeKmJDuKlhnFWP3rw3bbzZ5ZTVbx0AAZZvvWBrA_SlHZasshPhze2XvcNVDWlOIkqL8eOrWDY5qicSJaeZGLng-2Arp2hwUvpUnge-xeI"/>
+<span class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary">Nkap</span>
+</div>
+<div class="flex gap-stack-sm">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low transition-colors rounded-full">account_balance_wallet</button>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low transition-colors rounded-full">notifications</button>
+</div>
+</div>
+</header>
+<!-- Search and Filter Section -->
+<section class="px-container-padding-mobile pt-stack-sm pb-stack-lg">
+<div class="relative mb-stack-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-[#F1F5F9] border-none rounded-xl py-4 pl-12 pr-4 text-body-md focus:bg-white focus:ring-2 focus:ring-primary-container transition-all" placeholder="Rechercher une tontine..." type="text"/>
+</div>
+<div class="flex gap-stack-sm overflow-x-auto hide-scrollbar pb-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md border border-secondary-container/30">
+                Mensuel
+            </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary-container/10 text-primary-container font-label-md text-label-md border border-primary-container/20">
+                Hebdo
+            </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-tertiary-container/10 text-tertiary-container font-label-md text-label-md border border-tertiary-container/20">
+                Objectif Achat
+            </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">
+                Toutes
+            </button>
+</div>
+</section>
+<!-- Main Content Marketplace -->
+<main class="px-container-padding-mobile space-y-stack-lg">
+<!-- Section Header -->
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Marché Public</h2>
+<button class="text-primary-container font-label-md text-label-md">Voir tout</button>
+</div>
+<!-- Tontine Grid -->
+<div class="grid grid-cols-1 gap-stack-lg">
+<!-- Card 1: Standard Tontine -->
+<div class="bento-card bg-surface-container-lowest rounded-xl p-stack-md border border-surface-variant/30">
+<div class="flex justify-between items-start mb-stack-md">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">groups</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Les Entrepreneurs</p>
+<p class="font-body-sm text-body-sm text-outline">Cycle de 12 mois</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-secondary font-label-md text-label-md px-2 py-1 bg-secondary-container/10 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                            98% fiable
+                        </span>
+</div>
+</div>
+<div class="space-y-stack-sm mb-stack-md">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-outline">Objectif final</span>
+<span class="font-headline-sm text-headline-sm text-primary">1 200 000 FCFA</span>
+</div>
+<div class="w-full bg-[#F1F5F9] h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[80%] rounded-full"></div>
+</div>
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-primary-container">8/10 places occupées</span>
+<span class="text-outline">Reste 2 spots</span>
+</div>
+</div>
+<button class="w-full py-3 bg-[#F1F5F9] text-on-surface font-label-md text-label-md rounded-xl hover:bg-surface-container-high transition-colors">
+                    Détails de la tontine
+                </button>
+</div>
+<!-- Card 2: Partner Special Card (Moto) -->
+<div class="bento-card bg-surface-container-lowest rounded-xl overflow-hidden border border-tertiary-container/20 relative">
+<div class="bg-tertiary-container/10 px-4 py-2 flex items-center justify-between border-b border-tertiary-container/10">
+<span class="text-tertiary font-label-md text-label-md font-bold uppercase tracking-wider">Partenaire Certifié</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">verified</span>
+</div>
+<div class="p-stack-md">
+<div class="flex flex-col items-center mb-stack-md">
+<div class="relative w-full aspect-[1.37] rounded-lg overflow-hidden bg-[#f8fafc] mb-stack-sm group">
+<img alt="Moto Électrique" class="w-full h-full object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ13FvYBEkOFp81CuQWTbC3-qe2vB9v9OZMm9Oly7UwadsuxiO0xGrIyxIz5mbuvaU8-lF_A_2rd5MKwDKqFHabnNDnb0J4p8mdazrS9edPCY-q-x63fG5NHYmkf1SyMdA_OA5E2rbcTUyy99QTajN16-tAUN5GxpG1cZaH0WBc6A-Nd5iol5P4GN4nl2MC2jX0oCqw12smMm32EJbgofHRU2KYwLnAyRMLjoH7Bk7CIoMoA0ruvj5gsHarXwYtzVGhRcpUcX3vlY"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface text-center">Moto Électrique E-Swift</h3>
+<p class="font-body-sm text-body-sm text-outline text-center">Tontine d'achat groupé - Livraison Priority</p>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm mb-stack-lg">
+<div class="p-3 rounded-xl bg-[#F1F5F9] text-center">
+<p class="font-label-md text-label-md text-outline">Mensualité</p>
+<p class="font-body-md text-body-md font-bold text-on-surface">45 000 FCFA</p>
+</div>
+<div class="p-3 rounded-xl bg-[#F1F5F9] text-center">
+<p class="font-label-md text-label-md text-outline">Disponibilité</p>
+<p class="font-body-md text-body-md font-bold text-on-surface">5 places</p>
+</div>
+</div>
+<button class="w-full py-4 bg-secondary text-white font-label-md text-label-md rounded-xl shadow-lg shadow-secondary/20 hover:opacity-90 active:scale-95 transition-all">
+                        Postuler maintenant
+                    </button>
+</div>
+</div>
+<!-- Card 3: Casual Savings -->
+<div class="bento-card bg-surface-container-lowest rounded-xl p-stack-md border border-surface-variant/30">
+<div class="flex justify-between items-start mb-stack-md">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">savings</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Épargne "Fêtes 2024"</p>
+<p class="font-body-sm text-body-sm text-outline">Hebdomadaire</p>
+</div>
+</div>
+<span class="text-secondary font-label-md text-label-md px-2 py-1 bg-secondary-container/10 rounded-full">92% fiable</span>
+</div>
+<div class="flex items-baseline gap-2 mb-stack-lg">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface">15 000</span>
+<span class="font-body-md text-body-md text-outline">FCFA / sem.</span>
+</div>
+<div class="flex -space-x-3 mb-stack-lg">
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Portrait of a young professional smiling in a bright office setting, high-key lighting, soft modern financial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFasD-klBGhkmHoZ-6VpMrBnwD84G9agAY7OiHCGUOq8CnJAIe6d9BT7RST5rivR5ke1EyE-10UTofiB4Sw1TQ1dFDeUISnEyTueoYNqZ2E28LfjwSoxkELfnbm-v0p_Fky5NPg0JK4wi-nlIGXVHObExpdIQxOsTtnIolkppgfvEhWjahZzed2Dw6IbnrYyBVf8Fm_K1X0uZNWCXQVfzWsMBo_Tr9nCuh7NCzvbuWDIcSyZW9soSTV50cduLMEEO5AnUHCbem3AI"/>
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Close-up of a diverse professional woman in a modern workspace, glowing natural light, clean minimalist fintech photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFAxGIxUN2j2L9JGLhfhrHUp4i1qF5EtLi8nq8l5tRdS4n4iXBp_CRRLDJCAIg_bgqrRG8bA6oj6HYSyMLDi8vaUTcSowyME6dw6hIZD0AxXWYGaOx0YLbeGLANxCphhStDbpPHOg8n8s5ewbw4uATSm7XSIO30-OAHB_GL88xrHGOyjiggJ7gpiEEEktnXhPpS6SKTN5T9DohqcPnmAHAj3Ts__gWbU9F0k2JQ1YyP2WsqbUJec9XvbCZUOjIcqwOxUIA2CQGwVk"/>
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Headshot of a friendly business man, bright airy background, soft slate and cyan color palette, modern lifestyle finance imagery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW-7UwuloENBpPWgZ7slHSRELJ-ObNAKXTAj8_OoEPtytOYBhyjMOj2qg9ElBA-mWCamun-yt0xfekYEw24KKAxWjmhkQbmIyRNZZkNxF-8GFA-6wvjq6pg61RLJ583kXW54fxqE8qRrfSLVXXIOUFS9BTGZe12_mxHITR5xpmXDOjATc441L15cECL6ZwWAZxX-fkTIIJarGd88h7hxWdeg0rcw-e5zncxeeiVs8f6FtzWL06HPNiv9e_NLb-w9Mhoyeg4zEJIsg"/>
+<div class="w-8 h-8 rounded-full bg-surface-container border-2 border-white flex items-center justify-center text-[10px] font-bold text-outline">+12</div>
+</div>
+<button class="w-full py-3 bg-primary-container text-white font-label-md text-label-md rounded-xl hover:opacity-90 transition-opacity">
+                    Rejoindre le groupe
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-xl bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(71,85,105,0.05)] border-t border-surface-variant/10">
+<div class="flex justify-around items-center px-gutter py-stack-sm pb-safe h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Tableau</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label-md text-label-md">Transfert</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">credit_card</span>
+<span class="font-label-md text-label-md">Cartes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</a>
+</div>
+</nav>
+<!-- Floating Action Button (FAB) - Contextual for Marketplace -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-white rounded-full shadow-xl flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+</body></html>

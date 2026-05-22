@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap Admin - Traitement des Fraudes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .cyan-accent-border {
+            border-left: 4px solid #00687a;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary": "#b4136d",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed": "#001f26",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#3c4a42",
+                    "secondary-container": "#57dffe",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container": "#e5eeff",
+                    "surface": "#f8f9ff",
+                    "secondary": "#00687a",
+                    "on-surface": "#0b1c30",
+                    "primary-container": "#10b981",
+                    "primary": "#006c49",
+                    "outline": "#6c7a71",
+                    "outline-variant": "#bbcabf"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "grid-margin": "40px",
+                    "base": "4px",
+                    "md": "16px",
+                    "grid-gutter": "20px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "display": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "title-lg": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex overflow-hidden h-screen">
+<!-- SideNavBar (Authority: Shared Components JSON) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] border-r border-outline-variant bg-surface flex flex-col py-lg px-md z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nkap Admin</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Fintech Oversight</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Users</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" data-icon="groups">groups</span>
+<span class="font-body-md text-body-md">Tontines</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Transactions</span>
+</a>
+<!-- Active State: Fraud/Alerts -->
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary font-bold border-l-4 border-secondary bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-body-md text-body-md">Fraud/Alerts</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-lg space-y-1">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary transition-colors" data-icon="help">help</span>
+<span class="font-body-md text-body-md">Help</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-error hover:bg-error-container transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (Authority: Shared Components JSON) -->
+<header class="h-16 flex justify-between items-center px-grid-margin w-full bg-surface-bright border-b border-outline-variant z-40">
+<div class="flex items-center flex-1 max-w-2xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-xl pr-md py-2 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md" placeholder="Rechercher par CNI ou numéro Mobile Money..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg ml-xl">
+<div class="flex items-center gap-md text-on-surface-variant font-label-md">
+<span class="flex h-2 w-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="hidden lg:inline text-primary">System Status: Secure</span>
+</div>
+<div class="flex gap-sm">
+<button class="p-2 hover:bg-surface-container rounded-full transition-all text-on-surface-variant relative active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-tertiary rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full transition-all text-on-surface-variant active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</div>
+<div class="flex items-center gap-md border-l border-outline-variant pl-lg">
+<div class="text-right hidden sm:block">
+<p class="font-title-lg text-body-md leading-none">Admin Alpha</p>
+<p class="text-label-md text-on-surface-variant">Super-User</p>
+</div>
+<img alt="Profile" class="h-10 w-10 rounded-full border border-outline-variant object-cover" data-alt="A professional studio portrait of a corporate male administrator in his 40s with a confident expression. The lighting is soft and high-key, suitable for a professional clean mode UI. The background is a blurred office environment with cool grey and white tones, matching the financial super-admin brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDINBvRX8HzVr-Y-LX9Vcca7_FwLEVZWMex6B-M313YZZQavCQLCwMoYHnvtN1-Nh-k9RNZFn5zXgx2dQ-DDrnIC2izczd_Egycpl4uWWy3Z6Dk--XvhOuqwgbZgFwrofDpl9kdEf2cJgbUXHzoDlq29Z_iKOs5UNkofRsRCQAHMcxwGbKDnmLHJjsNjAneqGwPCh34pcjq5WrHuaaKvO0T8BX8V9LxhyQl--OJVZpBK6W0zw9tbuXpl1_pXhadxsKyVC3VoqrpTuU"/>
+</div>
+</div>
+</header>
+<!-- Dynamic Page Content -->
+<section class="flex-1 overflow-y-auto custom-scrollbar p-grid-margin">
+<!-- Page Header Area -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Traitement des Fraudes - Blacklist Centrale</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Surveillance et gestion des entités bannies du réseau Nkap.</p>
+</div>
+<button class="bg-tertiary text-on-primary font-title-lg text-body-md px-lg py-md rounded-xl flex items-center gap-md hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-tertiary/20">
+<span class="material-symbols-outlined" data-icon="add_moderator">add_moderator</span>
+                    Ajouter manuellement un profil à la Blacklist
+                </button>
+</div>
+<!-- Dashboard Quick Stats (Asymmetric Layout) -->
+<div class="grid grid-cols-12 gap-grid-gutter mb-xl">
+<div class="col-span-12 lg:col-span-3 p-lg bg-white border border-outline-variant rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-sm rounded-lg" data-icon="block">block</span>
+<span class="text-error font-label-md">+12% this week</span>
+</div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Total Bannis</p>
+<p class="font-display text-display leading-none mt-xs">1,482</p>
+</div>
+<div class="col-span-12 lg:col-span-3 p-lg bg-white border border-outline-variant rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<span class="material-symbols-outlined text-secondary bg-secondary/10 p-sm rounded-lg" data-icon="gpp_maybe">gpp_maybe</span>
+<span class="text-primary font-label-md">-4% since yesterday</span>
+</div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Alertes Actives</p>
+<p class="font-display text-display leading-none mt-xs">43</p>
+</div>
+<div class="col-span-12 lg:col-span-6 p-lg bg-primary-container text-on-primary rounded-xl shadow-sm relative overflow-hidden group">
+<div class="relative z-10 flex h-full items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-xs">Sécurité du Réseau</h3>
+<p class="font-body-md text-body-md opacity-90 max-w-sm">Le moteur de détection IA a scanné 12.5k transactions au cours de la dernière heure sans incident majeur.</p>
+</div>
+<span class="material-symbols-outlined text-6xl opacity-20 group-hover:scale-110 transition-transform duration-500" data-icon="shield_with_heart" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-primary-container opacity-50 pointer-events-none"></div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low/30">
+<h3 class="font-title-lg text-title-lg text-on-surface">La Blacklist Centrale</h3>
+<div class="flex gap-md">
+<button class="flex items-center gap-xs px-md py-sm border border-outline-variant rounded-lg hover:bg-surface-container transition-colors text-body-md font-body-md">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filtrer
+                        </button>
+<button class="flex items-center gap-xs px-md py-sm border border-outline-variant rounded-lg hover:bg-surface-container transition-colors text-body-md font-body-md">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Exporter CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-on-surface-variant">
+<tr>
+<th class="px-lg py-md font-label-md uppercase tracking-wider text-label-md border-b border-outline-variant">Hash CNI</th>
+<th class="px-lg py-md font-label-md uppercase tracking-wider text-label-md border-b border-outline-variant">Numéro MoMo</th>
+<th class="px-lg py-md font-label-md uppercase tracking-wider text-label-md border-b border-outline-variant">Date de Bannissement</th>
+<th class="px-lg py-md font-label-md uppercase tracking-wider text-label-md border-b border-outline-variant">Motif de l'infraction</th>
+<th class="px-lg py-md font-label-md uppercase tracking-wider text-label-md border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-on-surface">
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-lg py-md font-mono text-secondary font-bold">H-8374-2910-XX</td>
+<td class="px-lg py-md font-body-md">+237 6XX XXX 128</td>
+<td class="px-lg py-md font-body-md">12/10/2023</td>
+<td class="px-lg py-md">
+<span class="bg-tertiary/10 text-tertiary px-md py-xs rounded-full text-label-md inline-flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-pulse"></span>
+                                        Tentative de contournement MoMo Match
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm hover:bg-secondary/10 rounded-lg text-secondary transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md font-mono text-secondary font-bold">H-1290-4491-AK</td>
+<td class="px-lg py-md font-body-md">+237 6XX XXX 004</td>
+<td class="px-lg py-md font-body-md">08/10/2023</td>
+<td class="px-lg py-md">
+<span class="bg-error-container text-error px-md py-xs rounded-full text-label-md inline-flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+                                        Utilisation de faux documents
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm hover:bg-secondary/10 rounded-lg text-secondary transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md font-mono text-secondary font-bold">H-7721-0034-ZZ</td>
+<td class="px-lg py-md font-body-md">+237 6XX XXX 941</td>
+<td class="px-lg py-md font-body-md">05/10/2023</td>
+<td class="px-lg py-md">
+<span class="bg-surface-container-highest text-on-surface-variant px-md py-xs rounded-full text-label-md inline-flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-outline rounded-full"></span>
+                                        Signalements multiples
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm hover:bg-secondary/10 rounded-lg text-secondary transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md font-mono text-secondary font-bold">H-2245-8812-BB</td>
+<td class="px-lg py-md font-body-md">+237 6XX XXX 552</td>
+<td class="px-lg py-md font-body-md">02/10/2023</td>
+<td class="px-lg py-md">
+<span class="bg-tertiary/10 text-tertiary px-md py-xs rounded-full text-label-md inline-flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-pulse"></span>
+                                        Tentative de contournement MoMo Match
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm hover:bg-secondary/10 rounded-lg text-secondary transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md font-mono text-secondary font-bold">H-9931-1048-TY</td>
+<td class="px-lg py-md font-body-md">+237 6XX XXX 110</td>
+<td class="px-lg py-md font-body-md">29/09/2023</td>
+<td class="px-lg py-md">
+<span class="bg-error-container text-error px-md py-xs rounded-full text-label-md inline-flex items-center gap-xs">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+                                        Usurpation d'identité
+                                    </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-sm hover:bg-secondary/10 rounded-lg text-secondary transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Placeholder -->
+<div class="px-lg py-md bg-surface-container-lowest border-t border-outline-variant flex justify-between items-center">
+<p class="text-label-md text-on-surface-variant">Affichage de 1-5 sur 1,482 entités</p>
+<div class="flex gap-xs">
+<button class="p-sm border border-outline-variant rounded-lg hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-secondary text-on-primary rounded-lg font-bold shadow-md shadow-secondary/20">1</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container rounded-lg">2</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container rounded-lg">3</button>
+<button class="p-sm border border-outline-variant rounded-lg hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insight (Bento/Card) -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+<div class="p-lg bg-white border border-outline-variant rounded-xl flex items-center gap-lg">
+<div class="h-20 w-20 flex-shrink-0 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="security_update_good">security_update_good</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg mb-xs">Mise à jour automatique</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">La base de données centrale est synchronisée en temps réel avec les partenaires bancaires régionaux toutes les 15 minutes.</p>
+</div>
+</div>
+<div class="p-lg bg-surface-container text-secondary rounded-xl flex items-center gap-lg border-2 border-secondary/10">
+<div class="h-20 w-20 flex-shrink-0 bg-secondary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="hub">hub</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg mb-xs">Interconnexion MoMo Match</h4>
+<p class="font-body-md text-body-md opacity-80">Les profils ajoutés ici sont instantanément bloqués pour toute nouvelle tentative d'inscription sur les plateformes affiliées.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Effect (Background Subtle Decoration) -->
+<div class="fixed bottom-0 right-0 p-xl pointer-events-none opacity-20 overflow-hidden">
+<span class="material-symbols-outlined text-[300px] text-primary select-none translate-x-20 translate-y-20" data-icon="fingerprint">fingerprint</span>
+</div>
+<script>
+        // Micro-interactions and effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Log for audit tracking (simulation)
+            console.log("Nkap Admin Fraud Interface Loaded. Secure environment established.");
+
+            // Simulation of live updates
+            setInterval(() => {
+                const statusDot = document.querySelector('.animate-pulse');
+                if(statusDot) {
+                    statusDot.classList.toggle('bg-primary-container');
+                    statusDot.classList.toggle('bg-emerald-500');
+                }
+            }, 3000);
+        });
+    </script>
+</body></html>

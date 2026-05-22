@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap Partners Portal - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#bbcabf",
+                    "on-tertiary-container": "#740043",
+                    "outline": "#6c7a71",
+                    "on-secondary-fixed": "#001f26",
+                    "error-container": "#ffdad6",
+                    "surface": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-container": "#006172",
+                    "on-primary-container": "#00422b",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#eff4ff",
+                    "on-background": "#0b1c30",
+                    "primary-fixed": "#6ffbbe",
+                    "surface-container-high": "#dce9ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#b4136d",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffd9e4",
+                    "tertiary-container": "#ff72b1",
+                    "surface-dim": "#cbdbf5",
+                    "secondary": "#00687a",
+                    "primary-container": "#10b981",
+                    "on-primary-fixed-variant": "#005236",
+                    "secondary-fixed": "#acedff",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "on-primary-fixed": "#002113",
+                    "on-surface-variant": "#3c4a42",
+                    "secondary-container": "#57dffe",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#4edea3",
+                    "primary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "background": "#f8f9ff",
+                    "surface-tint": "#006c49",
+                    "on-surface": "#0b1c30",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "surface-container": "#e5eeff",
+                    "primary": "#006c49",
+                    "on-tertiary-fixed": "#3e0022",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "grid-gutter": "20px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "grid-margin": "40px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "display": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "caption": ["Hanken Grotesk"],
+                    "title-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+        .bento-card {
+            border: 1px solid #E2E8F0;
+            background: #ffffff;
+        }
+        .sidebar-item-active {
+            border-left: 4px solid #00687a;
+            background-color: rgba(0, 104, 122, 0.05);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Shared SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface border-r border-outline-variant flex flex-col py-lg z-50">
+<div class="px-md mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nkap Partners</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Certified Portal</p>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-sm sidebar-item-active text-secondary font-body-md transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors font-body-md" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors font-body-md" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Finances</span>
+</a>
+</nav>
+<div class="mt-auto px-md space-y-xs pt-lg border-t border-outline-variant/30">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors font-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container transition-colors font-body-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+<div class="mt-lg p-md bg-secondary-container/10 rounded-xl">
+<button class="w-full bg-secondary text-on-secondary font-label-md py-sm rounded-lg hover:opacity-90 transition-opacity">
+                    Support
+                </button>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface flex justify-between items-center px-grid-margin z-40">
+<div class="flex items-center bg-surface-container rounded-full px-md py-xs w-96 border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline-variant text-body-md">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-sm" placeholder="Rechercher une transaction..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-sm">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface font-bold">Partner Portal</p>
+<p class="text-[10px] text-on-surface-variant">Admin Certifié</p>
+</div>
+<img alt="Partner Profile" class="w-10 h-10 rounded-full border border-primary-container object-cover" data-alt="A professional headshot of a mature business executive with a friendly expression. He is wearing a sharp, tailored navy blue suit against a clean, softly lit architectural background. The lighting is bright and modern, conveying a sense of corporate authority and trustworthiness in a professional super-admin context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF6cjcD3EhA8MyZIk5uiqUcikdDlxworgqbeTTTAa6Bizxdgx6kIh8V9m422zvDPWhH9NSB8M9jNTLRCa8a1ZiBWVb0JRawDY6F2b2fcqtNpNtwx635DtNBwxzJ9ZGlm8o7wGRtbZytOfBXOKcp7CZ7rNoywPeRtABR_OhAkN6BPiTfdZNB1D6QYEVS46g9aGCQ1XrJYqFUm7UCBtg04yTAISis_upGl03qOH8Du55_qD9HvCKJ8iBXhHxzPfzdCi69y2Qv3nUkb4"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[260px] pt-24 p-grid-margin min-h-screen">
+<!-- Header Section -->
+<section class="mb-xl flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Tableau de Bord</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Bienvenue, voici l'état de votre activité aujourd'hui.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-md py-sm bg-surface-container text-on-surface-variant font-label-md rounded-lg border border-outline-variant/30 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-body-md">calendar_today</span>
+                    Derniers 30 jours
+                </button>
+<button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary font-label-md rounded-lg hover:shadow-lg hover:opacity-95 transition-all">
+<span class="material-symbols-outlined text-body-md">download</span>
+                    Exporter Rapport
+                </button>
+</div>
+</section>
+<!-- KPI Cards Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-grid-gutter mb-xl">
+<!-- Card 1: Sales Volume -->
+<div class="bento-card p-lg rounded-xl flex flex-col justify-between hover:shadow-sm transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<span class="font-label-md text-primary bg-primary-container/10 px-sm py-0.5 rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 12%
+                    </span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Volume de ventes via Nkap</p>
+<p class="font-headline-md text-headline-md text-on-background mt-xs">15.420.000 FCFA</p>
+</div>
+</div>
+<!-- Card 2: Active Tontines -->
+<div class="bento-card p-lg rounded-xl flex flex-col justify-between hover:shadow-sm transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-secondary">group</span>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Tontines publiques actives</p>
+<p class="font-headline-md text-headline-md text-on-background mt-xs">42 Cycles</p>
+</div>
+</div>
+<!-- Card 3: Escrow (Highlighted) -->
+<div class="bento-card p-lg rounded-xl flex flex-col justify-between border-primary-container/40 bg-primary-container/5 hover:shadow-sm transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-primary-container rounded-lg">
+<span class="material-symbols-outlined text-on-primary">lock_clock</span>
+</div>
+<span class="font-label-md text-on-primary-container bg-primary-container px-sm py-0.5 rounded-full">Sécurisé</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-primary-container uppercase tracking-wider">Versements en attente</p>
+<p class="font-headline-md text-headline-md text-primary mt-xs">3.250.000 FCFA</p>
+<p class="text-[10px] text-on-primary-container/70 mt-xs">Fonds retenus en séquestre</p>
+</div>
+</div>
+<!-- Card 4: Delivered Products -->
+<div class="bento-card p-lg rounded-xl flex flex-col justify-between hover:shadow-sm transition-shadow">
+<div class="flex justify-between items-start mb-md">
+<div class="p-sm bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+</div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Produits livrés</p>
+<p class="font-headline-md text-headline-md text-on-background mt-xs">1,184 unités</p>
+</div>
+</div>
+</section>
+<!-- Delivery Forecast Chart Section -->
+<section class="grid grid-cols-1 gap-grid-gutter">
+<div class="bento-card p-xl rounded-xl">
+<div class="flex justify-between items-center mb-xl">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-background">Prévisions de Livraison</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Projections pour les prochains cycles de tontine</p>
+</div>
+<div class="flex gap-md items-center">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Prévu</span>
+</div>
+</div>
+</div>
+<!-- Custom Bar Chart Container -->
+<div class="relative h-[300px] flex items-end justify-around gap-xl px-xl mt-lg">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/20 w-full h-0"></div>
+</div>
+<!-- Bar 1 -->
+<div class="relative flex flex-col items-center group w-full max-w-[120px]">
+<div class="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity bg-on-background text-surface text-caption px-sm py-xs rounded mb-xs">
+                            120 unités
+                        </div>
+<div class="chart-bar w-full bg-secondary-container rounded-t-lg hover:bg-secondary transition-colors cursor-pointer" style="height: 45%;"></div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-md">Cycle 1</p>
+</div>
+<!-- Bar 2 -->
+<div class="relative flex flex-col items-center group w-full max-w-[120px]">
+<div class="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity bg-on-background text-surface text-caption px-sm py-xs rounded mb-xs">
+                            240 unités
+                        </div>
+<div class="chart-bar w-full bg-secondary-container rounded-t-lg hover:bg-secondary transition-colors cursor-pointer" style="height: 75%;"></div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-md">Cycle 2</p>
+</div>
+<!-- Bar 3 -->
+<div class="relative flex flex-col items-center group w-full max-w-[120px]">
+<div class="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity bg-on-background text-surface text-caption px-sm py-xs rounded mb-xs">
+                            180 unités
+                        </div>
+<div class="chart-bar w-full bg-secondary-container rounded-t-lg hover:bg-secondary transition-colors cursor-pointer" style="height: 60%;"></div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-md">Cycle 3</p>
+</div>
+<!-- Bar 4 -->
+<div class="relative flex flex-col items-center group w-full max-w-[120px]">
+<div class="absolute -top-8 opacity-0 group-hover:opacity-100 transition-opacity bg-on-background text-surface text-caption px-sm py-xs rounded mb-xs">
+                            310 unités
+                        </div>
+<div class="chart-bar w-full bg-secondary-container rounded-t-lg hover:bg-secondary transition-colors cursor-pointer" style="height: 95%;"></div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-md">Cycle 4</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Detail Section (Asymmetric) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-grid-gutter mt-xl">
+<div class="lg:col-span-2 bento-card rounded-xl p-lg overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="font-title-lg text-title-lg mb-sm">Aperçu Logistique</h3>
+<p class="text-body-md text-on-surface-variant mb-lg">Suivi des livraisons en cours vers les points de collecte régionaux.</p>
+<div class="space-y-md">
+<div class="flex items-center gap-md p-md bg-surface-container/50 rounded-lg">
+<div class="w-2 h-10 bg-primary rounded-full"></div>
+<div class="flex-1">
+<p class="font-label-md text-on-background">Convoi #8821 - Région Littoral</p>
+<div class="w-full bg-outline-variant/20 h-1.5 rounded-full mt-xs overflow-hidden">
+<div class="bg-primary h-full w-[70%]"></div>
+</div>
+</div>
+<span class="font-label-md text-primary">En Transit</span>
+</div>
+<div class="flex items-center gap-md p-md bg-surface-container/50 rounded-lg">
+<div class="w-2 h-10 bg-secondary rounded-full"></div>
+<div class="flex-1">
+<p class="font-label-md text-on-background">Convoi #8822 - Région Ouest</p>
+<div class="w-full bg-outline-variant/20 h-1.5 rounded-full mt-xs overflow-hidden">
+<div class="bg-secondary h-full w-[45%]"></div>
+</div>
+</div>
+<span class="font-label-md text-secondary">Chargement</span>
+</div>
+</div>
+</div>
+<!-- Abstract Decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+</div>
+<div class="bento-card rounded-xl p-lg bg-on-background text-surface">
+<h3 class="font-title-lg text-title-lg mb-md text-primary-fixed">Alertes Fraude</h3>
+<p class="text-body-md text-surface-variant/80 mb-xl">Système de surveillance Nkap en temps réel.</p>
+<div class="flex flex-col items-center justify-center py-xl text-center">
+<span class="material-symbols-outlined text-[48px] text-primary-fixed mb-md" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<p class="font-label-md text-surface font-bold">Zéro risque détecté</p>
+<p class="text-caption text-surface-variant/60 mt-xs">Dernière vérification : il y a 2 minutes</p>
+</div>
+<button class="w-full mt-xl py-sm bg-surface-container-highest/10 border border-surface-variant/20 rounded-lg text-caption hover:bg-surface-container-highest/20 transition-colors">
+                    Voir les rapports de sécurité
+                </button>
+</div>
+</section>
+</main>
+<script>
+        // Simple animation for bars on load
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 100);
+            });
+        });
+
+        // Hover effect micro-interaction
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('scale-[1.005]');
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('scale-[1.005]');
+            });
+        });
+    </script>
+</body></html>

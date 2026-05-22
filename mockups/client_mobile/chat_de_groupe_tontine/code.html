@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800;900&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "outline": "#6d797d",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f5fafc",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "surface-bright": "#f5fafc",
+                    "on-secondary-container": "#00714d",
+                    "inverse-surface": "#2b3133",
+                    "tertiary": "#b4136d",
+                    "surface-container-low": "#eff4f7",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "surface-container-high": "#e3e9eb",
+                    "on-background": "#171d1e",
+                    "on-error": "#ffffff",
+                    "secondary": "#006c49",
+                    "tertiary-fixed": "#ffd9e4",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "tertiary-container": "#ff79b4",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-container": "#00424f",
+                    "inverse-on-surface": "#ecf2f4",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary": "#00687a",
+                    "on-tertiary-fixed": "#3e0022",
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-primary": "#4cd7f6",
+                    "on-secondary-fixed": "#002113",
+                    "on-surface": "#171d1e",
+                    "outline-variant": "#bcc9cd",
+                    "surface-container-highest": "#dee3e6",
+                    "error": "#ba1a1a",
+                    "primary-container": "#06b6d4",
+                    "background": "#f5fafc",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001f26",
+                    "surface-dim": "#d5dbdd",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "surface-tint": "#00687a",
+                    "surface-container": "#e9eff1",
+                    "on-surface-variant": "#3d494c",
+                    "primary-fixed": "#acedff",
+                    "on-tertiary-container": "#780047",
+                    "surface-variant": "#dee3e6",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "container-padding-desktop": "32px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "container-padding-mobile": "16px",
+                    "stack-lg": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dee3e6;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col h-screen max-w-md mx-auto bg-surface-container-lowest overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-container-padding-mobile py-4 w-full bg-surface dark:bg-surface-dim z-30">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95 duration-150">
+                arrow_back
+            </button>
+<div class="flex flex-col">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Voyage 2024</h1>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">8 membres actifs</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-container/20 text-on-primary-container px-3 py-1.5 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span class="font-headline-sm text-[14px] font-bold">1 250 000 FCFA</span>
+</div>
+</header>
+<!-- Chat Canvas -->
+<main class="flex-1 overflow-y-auto px-container-padding-mobile py-6 flex flex-col gap-6 custom-scrollbar">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant">Aujourd'hui</span>
+</div>
+<!-- Left Bubble (Other Member) -->
+<div class="flex flex-col items-start max-w-[85%] group">
+<div class="flex items-center gap-2 mb-1 ml-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">Sarah Douala</span>
+<span class="bg-tertiary/10 text-tertiary px-2 py-0.5 rounded font-label-md text-[10px] uppercase tracking-wider font-bold">Trésorier</span>
+</div>
+<div class="bg-[#F3F4F6] p-3 rounded-lg rounded-tl-none shadow-sm transition-transform active:scale-[0.98]">
+<p class="font-body-md text-body-md text-on-surface">Bonjour l'équipe ! J'ai bien reçu les cotisations de 5 membres pour ce tour. Plus que 3 ! 🌴</p>
+<div class="flex justify-end mt-1">
+<span class="text-[10px] text-outline italic">09:15</span>
+</div>
+</div>
+</div>
+<!-- Right Bubble (Current User) -->
+<div class="flex flex-col items-end max-w-[85%] ml-auto group">
+<div class="bg-secondary p-3 rounded-lg rounded-tr-none shadow-sm transition-transform active:scale-[0.98]">
+<p class="font-body-md text-body-md text-on-primary">Super Sarah ! Je viens d'envoyer la mienne via le portefeuille mobile. Tu devrais la voir d'ici peu. 💸</p>
+<div class="flex justify-end items-center gap-1 mt-1">
+<span class="text-[10px] text-secondary-container/80 italic">09:18</span>
+<span class="material-symbols-outlined text-[12px] text-secondary-container">done_all</span>
+</div>
+</div>
+</div>
+<!-- System Message -->
+<div class="flex justify-center">
+<div class="flex items-center gap-2 bg-secondary-container/30 px-4 py-2 rounded-xl border border-secondary-container/20">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<p class="font-label-md text-label-md text-on-secondary-container">Versement de <span class="font-bold">150 000 FCFA</span> validé par le système.</p>
+</div>
+</div>
+<!-- Left Bubble (Other Member) -->
+<div class="flex flex-col items-start max-w-[85%] group">
+<div class="flex items-center gap-2 mb-1 ml-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">Marc N'diaye</span>
+<span class="bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded font-label-md text-[10px] uppercase tracking-wider font-bold">Membre</span>
+</div>
+<div class="bg-[#F3F4F6] p-3 rounded-lg rounded-tl-none shadow-sm transition-transform active:scale-[0.98]">
+<p class="font-body-md text-body-md text-on-surface">Confirmé pour moi aussi. On se rapproche de l'objectif pour le voyage ! On regarde les billets ce week-end ?</p>
+<div class="flex justify-end mt-1">
+<span class="text-[10px] text-outline italic">09:42</span>
+</div>
+</div>
+</div>
+<!-- Image Sharing Example -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="flex items-center gap-2 mb-1 ml-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">Sarah Douala</span>
+</div>
+<div class="bg-[#F3F4F6] p-1.5 rounded-lg rounded-tl-none shadow-sm">
+<img class="w-full h-40 object-cover rounded-md mb-2" data-alt="A high-quality photograph of a tropical beach with white sand, turquoise water, and palm trees under a bright blue sky. The image has a vibrant and optimistic aesthetic, with soft lighting and natural colors that align with a premium travel experience. The composition is clean and minimalist, reflecting the modern fintech UI design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5gsx8-R6Wd289HXvRqz-hPKU6iiheYPvZzMk44IgHq2RSchBXzUPgOrCLirZESZPLR1qw6A-LWg1mMjiirDp4GTdKQLwuHJDWXUwvqmytYQJVvCnP4eoxgUrV8nCU1qpSX90dZRE3zOUuJTU8ca6mdb9XcM2nw7NYUyptPV0IF768POZx5ANn8_nTRg3B-gN67YDkcuJlh_jIwnVNCOSloTfU7l63_v_sL66CJNV0e3D02PffsYHaC4vAdmXoFnooBUsyXFVsF4Y"/>
+<p class="px-1.5 pb-1 font-body-sm text-body-sm text-on-surface">J'ai trouvé cet hôtel à Dakar, qu'en pensez-vous ?</p>
+<div class="flex justify-end px-1.5">
+<span class="text-[10px] text-outline italic">09:45</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Message Input Bar (Footer) -->
+<footer class="bg-surface-container-lowest px-4 py-4 pb-8 border-t border-surface-variant/30">
+<div class="flex items-end gap-3">
+<div class="flex-1 bg-[#F1F5F9] rounded-xl flex items-end p-2 min-h-[48px]">
+<button class="material-symbols-outlined text-outline p-1.5 hover:bg-surface-container-high rounded-full transition-colors active:scale-90">
+                    attach_file
+                </button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface py-2 resize-none max-h-32 placeholder:text-outline-variant" placeholder="Tapez votre message..." rows="1"></textarea>
+<button class="material-symbols-outlined text-outline p-1.5 hover:bg-surface-container-high rounded-full transition-colors active:scale-90">
+                    mic
+                </button>
+</div>
+<button class="bg-[#10B981] text-white p-3 rounded-xl shadow-lg shadow-secondary/20 hover:opacity-90 active:scale-90 transition-all">
+<span class="material-symbols-outlined block" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</footer>
+<!-- BottomNavBar (Filtered based on Contextual relevance) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-2 px-4 bg-surface-container-lowest dark:bg-inverse-surface shadow-[0px_-4px_20px_rgba(71,85,105,0.05)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-md text-label-md">Tontines</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Bourse</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for text area auto-grow
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Toggle focus state for input container
+        const inputContainer = textarea.parentElement;
+        textarea.addEventListener('focus', () => {
+            inputContainer.classList.add('ring-2', 'ring-primary-container', 'bg-white');
+            inputContainer.classList.remove('bg-[#F1F5F9]');
+        });
+        textarea.addEventListener('blur', () => {
+            inputContainer.classList.remove('ring-2', 'ring-primary-container', 'bg-white');
+            inputContainer.classList.add('bg-[#F1F5F9]');
+        });
+    </script>
+</body></html>

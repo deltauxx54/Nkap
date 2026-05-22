@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Support Client Nkap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f5fafc",
+                        "outline": "#6d797d",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f5fafc",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e3e9eb",
+                        "on-background": "#171d1e",
+                        "inverse-surface": "#2b3133",
+                        "tertiary": "#b4136d",
+                        "surface-container-low": "#eff4f7",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "tertiary-fixed-dim": "#ffb0cd",
+                        "tertiary-container": "#ff79b4",
+                        "secondary": "#006c49",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffd9e4",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#3e0022",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-primary": "#4cd7f6",
+                        "primary": "#00687a",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary-container": "#00424f",
+                        "inverse-on-surface": "#ecf2f4",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-fixed": "#002113",
+                        "on-surface": "#171d1e",
+                        "background": "#f5fafc",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-highest": "#dee3e6",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bcc9cd",
+                        "primary-container": "#06b6d4",
+                        "on-tertiary-fixed-variant": "#8c0053",
+                        "on-surface-variant": "#3d494c",
+                        "surface-tint": "#00687a",
+                        "surface-container": "#e9eff1",
+                        "on-primary-fixed": "#001f26",
+                        "surface-dim": "#d5dbdd",
+                        "surface-variant": "#dee3e6",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#acedff",
+                        "on-tertiary-container": "#780047"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-padding-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-padding-mobile": "16px",
+                        "stack-lg": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-bubble-assistant {
+            background-color: rgba(6, 182, 212, 0.1);
+            color: #3d494c;
+        }
+        .chat-bubble-user {
+            background-color: #10B981;
+            color: #ffffff;
+        }
+        body {
+            background-color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e3e9eb;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-50 shadow-sm flex flex-col justify-center px-gutter w-full h-20">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low transition-colors p-2 rounded-full">arrow_back</button>
+<div class="flex flex-col">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Support Client Nkap</h1>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1">
+<span class="w-2 h-2 bg-secondary rounded-full inline-block"></span>
+                        Équipe en ligne
+                    </p>
+</div>
+</div>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-low transition-colors p-2 rounded-full">more_vert</button>
+</div>
+</header>
+<!-- Main Chat Area -->
+<main class="flex-1 flex flex-col bg-white overflow-hidden pb-32">
+<div class="flex-1 overflow-y-auto p-4 space-y-4" id="chat-container">
+<!-- Date Indicator -->
+<div class="flex justify-center my-4">
+<span class="bg-surface-container-low text-outline font-label-md text-label-md px-3 py-1 rounded-full uppercase tracking-wider">Aujourd'hui</span>
+</div>
+<!-- Assistant Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="chat-bubble-assistant rounded-2xl rounded-tl-none p-4 shadow-sm border border-primary-container/10">
+<p class="font-body-md text-body-md">Bonjour ! Bienvenue chez le support Nkap. Comment puis-je vous aider aujourd'hui ?</p>
+</div>
+<span class="text-[10px] text-outline mt-1 ml-1">09:41</span>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<div class="chat-bubble-user rounded-2xl rounded-tr-none p-4 shadow-md">
+<p class="font-body-md text-body-md">Bonjour, j'ai un souci avec mon dernier transfert de 25,000 FCFA. Le montant a été débité mais le destinataire n'a rien reçu.</p>
+</div>
+<span class="text-[10px] text-outline mt-1 mr-1">09:43</span>
+</div>
+<!-- Assistant Message with Image Placeholder Concept (Text based) -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="chat-bubble-assistant rounded-2xl rounded-tl-none p-4 shadow-sm border border-primary-container/10">
+<p class="font-body-md text-body-md">Je comprends parfaitement votre inquiétude. Pourriez-vous me fournir une capture d'écran du reçu de la transaction pour que je puisse vérifier cela ?</p>
+</div>
+<span class="text-[10px] text-outline mt-1 ml-1">09:44</span>
+</div>
+<!-- User Sent Screenshot (Simulated UI) -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<div class="rounded-2xl rounded-tr-none overflow-hidden shadow-md border-2 border-secondary-container">
+<img alt="Transaction Receipt Screenshot" class="w-full h-auto object-cover max-h-60" data-alt="A clean, high-resolution smartphone screenshot displaying a financial transaction receipt on a minimalist banking app interface. The UI features soft cyan accents and clear typography with a large transaction amount visible. The background lighting is neutral and bright, conveying a professional fintech atmosphere consistent with the Nkap brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEossX2hwW7LyGZa5tnzAvSWsp-SlS-Evpn1-Y4QBhqftbTaNXYQ-oxTYUm7a1ViehenixLXyYO2eppQJf5FYkkyJhYiN9n8leVE1zWkrRVR82J-D35E-ma5PHFnatpa4nVVd2tCgaUBN6PEGClfujbDSpSm_lAN29fao9ZUa21yJ_OIn8irS6red7ypoeqRZpDB5nttn8syv6FAcimU4sYw7SB2lXMocFUyS9DaFqGi0J4ns4QzN2VguLiUJnX5oQxtU27O4wSqY"/>
+</div>
+<span class="text-[10px] text-outline mt-1 mr-1">09:45</span>
+</div>
+<!-- User Text with Image -->
+<div class="flex flex-col items-end self-end max-w-[85%] mt-[-10px]">
+<div class="chat-bubble-user rounded-2xl rounded-tr-none p-4 shadow-md">
+<p class="font-body-md text-body-md">Voici la capture d'écran. Merci de regarder.</p>
+</div>
+<span class="text-[10px] text-outline mt-1 mr-1">09:45</span>
+</div>
+</div>
+<!-- Input Area (Docked above BottomNavBar) -->
+<div class="fixed bottom-[72px] left-0 w-full bg-white px-4 py-3 shadow-[0_-4px_20px_rgba(71,85,105,0.05)] border-t border-surface-container-high z-40">
+<div class="flex items-center gap-2 bg-surface-container-low rounded-full px-4 py-1.5 border border-transparent focus-within:border-primary-container focus-within:bg-white transition-all">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">image</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder:text-outline/60 py-2" placeholder="Écrire votre réclamation..." type="text"/>
+<button class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface border-t border-surface-container-high">
+<a class="flex flex-col items-center justify-center text-outline opacity-70 hover:bg-surface-container-lowest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline opacity-70 hover:bg-surface-container-lowest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Activités</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline opacity-70 hover:bg-surface-container-lowest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the send button
+        document.querySelector('.bg-secondary.rounded-full').addEventListener('click', function() {
+            const input = document.querySelector('input');
+            if (input.value.trim() !== "") {
+                const chatContainer = document.getElementById('chat-container');
+                const newMessage = document.createElement('div');
+                newMessage.className = "flex flex-col items-end self-end max-w-[85%] animate-in fade-in slide-in-from-bottom-2 duration-300";
+                newMessage.innerHTML = `
+                    <div class="chat-bubble-user rounded-2xl rounded-tr-none p-4 shadow-md">
+                        <p class="font-body-md text-body-md">${input.value}</p>
+                    </div>
+                    <span class="text-[10px] text-outline mt-1 mr-1">${new Date().getHours()}:${new Date().getMinutes().toString().padStart(2, '0')}</span>
+                `;
+                chatContainer.appendChild(newMessage);
+                input.value = "";
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        });
+
+        // Ensure chat is scrolled to bottom on load
+        window.onload = function() {
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        };
+    </script>
+</body></html>

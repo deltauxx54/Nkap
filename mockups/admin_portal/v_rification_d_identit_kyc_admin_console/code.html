@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap Admin | Vérification d'Identité</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#acedff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#b4136d",
+                        "on-background": "#0b1c30",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "on-primary-container": "#00422b",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-surface": "#213145",
+                        "primary-fixed": "#6ffbbe",
+                        "on-surface": "#0b1c30",
+                        "secondary": "#00687a",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-tertiary-fixed": "#3e0022",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed": "#ffd9e4",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#740043",
+                        "on-secondary-fixed": "#001f26",
+                        "on-surface-variant": "#3c4a42",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#4edea3",
+                        "primary": "#006c49",
+                        "on-tertiary-fixed-variant": "#8c0053",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#006172",
+                        "background": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#bbcabf",
+                        "tertiary-fixed-dim": "#ffb0cd",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-container": "#57dffe",
+                        "surface-tint": "#006c49",
+                        "outline": "#6c7a71",
+                        "tertiary-container": "#ff72b1",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed-dim": "#4edea3",
+                        "primary-container": "#10b981",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#002113"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "grid-gutter": "20px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "grid-margin": "40px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Hanken Grotesk"],
+                        "caption": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "display": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #ffffff;
+            color: #0b1c30;
+            overflow: hidden;
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- SideNavBar (Rail) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface border-r border-outline-variant flex flex-col py-lg px-md z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nkap Admin</h1>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">Fintech Oversight</p>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-secondary font-bold border-l-4 border-secondary bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md">Users</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-md">Tontines</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md">Transactions</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-body-md">Fraud/Alerts</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-base pt-lg border-t border-outline-variant">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Help</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface-bright border-b border-outline-variant flex justify-between items-center px-grid-margin z-40">
+<div class="flex items-center gap-lg">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-md flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="pl-xl pr-md py-xs bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-primary outline-none w-64 transition-all" placeholder="Rechercher un utilisateur..." type="text"/>
+</div>
+<h2 class="font-headline-md text-headline-md font-extrabold text-primary">System Console</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md mr-md">
+<button class="p-sm text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+<button class="px-md py-xs text-secondary font-bold hover:bg-surface-container-high rounded transition-all">Support</button>
+<div class="flex items-center gap-sm bg-primary-container/10 px-md py-xs rounded-full border border-primary-container/20">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-on-primary-container font-label-md">System Status: Optimal</span>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional studio portrait of a high-ranking system administrator. The individual has a confident, calm expression, dressed in modern business casual attire. The background is a clean, softly out-of-focus tech office environment with cool blue and white tones, reflecting the authoritative yet modern Nkap brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANdi2dPVC6PGH1xwoBGHltkrG3KwiK3nO2Jcxyx3ONmuQDyH40eD01Z7Ue5-cKyEYogRDXqUs48MPex7xShE9zKMPB6_WbIQupA3cY3dQZVB-uwjySCLczDT0dd738AKWV_yVhbVvy_wAGC-FHaEfuKL6GHQ_Og34TStXxXcAsc07chdp4swVd2iuhnbtDDixndCf7lkP0QPuNVFVkdlLDJDgap-BrlWbh1LUsTc0YwosUbIAMm6MPMUBloOPq9m_FMwXyF499OzA"/>
+</div>
+</header>
+<!-- Main Content Area (Split Screen) -->
+<main class="fixed top-16 left-[260px] right-0 bottom-0 flex overflow-hidden">
+<!-- Left Side: Interactive Visualization Zone (50%) -->
+<section class="w-1/2 h-full bg-surface-container-low border-r border-outline-variant p-lg overflow-y-auto scroll-hide">
+<div class="space-y-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">visibility</span>
+                        Preuves d'Identité
+                    </h3>
+<span class="px-md py-xs bg-surface-container-highest text-secondary rounded-full font-label-md">EN ATTENTE DE REVUE</span>
+</div>
+<!-- Document Cards -->
+<div class="grid grid-cols-1 gap-lg">
+<!-- Recto -->
+<div class="group relative bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="absolute top-md left-md z-10 glass-panel px-sm py-xs rounded border border-white/20">
+<span class="font-label-md text-primary">CNI - RECTO</span>
+</div>
+<img alt="Recto CNI" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-resolution, clear photo of a government-issued identity card's front side lying on a white textured surface. The lighting is bright and even, highlighting sharp details of the card's security features. The overall atmosphere is clinical and professional, following a strict corporate light-mode aesthetic with slate and cool gray accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP42S4V25DhCbzAVC98qiSzsBt5ZqqTB92Ibxk9uS7Yvym2CuIiWoJGYhXvaZ-eZ8pw0zF9xyIXaCbP8dfNougiCNExBZgEErARfBCviG1MlxhnJnzdg54krndDAp4pvDcSk87fQvLFZmZo-ixcnsSVRBz8A1jUuw2vSIAnGG2a5vEfXb9ZNGkIn-Hpx-LvQsywDrFX0oR66aSNp-DvLzSuDkQMjZ8qOn8iQB2C2XMpzdH6Ehr1EKFjLMM4YXyg8KtMH1i2RThxb8"/>
+<div class="p-md flex justify-end gap-sm border-t border-outline-variant bg-white">
+<button class="p-sm rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="p-sm rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">refresh</span></button>
+</div>
+</div>
+<!-- Verso -->
+<div class="group relative bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="absolute top-md left-md z-10 glass-panel px-sm py-xs rounded border border-white/20">
+<span class="font-label-md text-primary">CNI - VERSO</span>
+</div>
+<img alt="Verso CNI" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A detailed image of the back side of a national identity document, emphasizing barcode and holographic elements. The card is placed on a clean slate-gray surface with soft shadows. The lighting is crisp and modern, maintaining a high-stakes financial administrative feel with clarity and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr73oFnJeB9as9O-X_RMfus-oxYeEyp985rTxl9dWV5syWCpl8BFSL3sV5JRqrg6iy_y65bnEqJE2CNHPq-TGL29QjFS9amzuH4LHBT7Zkep1Jv-2V-RyUYJSP0MpVGqn5xlkyji2eFLTmNIg44YsyokFD8yJAvJ0XsV2h8RwjP75o6GLySc_IcRDLiPzUdNGkVDh7hMmgdk-RL5va29NmTuHGNr8vDbMEtCw2eYAybTFmj1WIUl2DDvEJqkVInKRZAi9VGIFa01E"/>
+<div class="p-md flex justify-end gap-sm border-t border-outline-variant bg-white">
+<button class="p-sm rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="p-sm rounded hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">refresh</span></button>
+</div>
+</div>
+<!-- Dynamic Selfie Video -->
+<div class="relative bg-black rounded-xl overflow-hidden shadow-sm aspect-video flex flex-col group">
+<div class="absolute top-md left-md z-10 glass-panel px-sm py-xs rounded border border-white/20">
+<span class="font-label-md text-primary">VÉRIFICATION FACIALE (LIVE)</span>
+</div>
+<img alt="Selfie Verification" class="w-full h-full object-cover opacity-80" data-alt="A dynamic video frame capture of a user performing a liveness check. A woman is seen slightly turning her head as requested by the UI. The lighting is warm but professional, against a neutral light gray wall. Blue facial recognition tracking dots are subtly overlaid on the face to indicate active AI processing in a corporate fintech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjGDcFtWw9IADtyFrd5ij15QQ-CZIP83EdEYuVb6Zt-f2Jd37P93vX82lRSC0hY3oW3mGy86SqJL7lyJ6_fYRFDCBtSv5NU-uLe0DNIcVLHUsfw-kNxpi4hG_ReT0LPYqUbCDhgKKSk_1hHc2iuKT2w3o08EzBle9UEf0VcnQnig31bwPjI-zq_t7C3Geiz2PWMNO0ICubxzdruTKkNG155wLlTghIL2mCTKeMhREv3zunal_Up0nZMEhTiYk1drbRmwq0YJaBeHM"/>
+<div class="absolute bottom-0 left-0 right-0 p-lg bg-gradient-to-t from-black/80 to-transparent flex items-center justify-between">
+<div class="flex items-center gap-md">
+<button class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center backdrop-blur hover:bg-white/40 transition-all">
+<span class="material-symbols-outlined text-white">play_arrow</span>
+</button>
+<div class="w-48 h-1 bg-white/30 rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-primary-container"></div>
+</div>
+</div>
+<span class="text-white font-label-md">0:04 / 0:06</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Control Form (50%) -->
+<section class="w-1/2 h-full bg-white p-lg overflow-y-auto scroll-hide relative pb-32">
+<div class="max-w-xl mx-auto space-y-xl">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-xs">Données de l'Utilisateur</h3>
+<p class="font-body-md text-on-surface-variant">Veuillez comparer les informations saisies par l'utilisateur avec les documents officiels ci-contre.</p>
+</div>
+<form class="space-y-lg">
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant uppercase tracking-wider">Nom Complet</label>
+<div class="relative">
+<input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-body-lg text-on-surface focus:ring-2 focus:ring-secondary outline-none cursor-not-allowed" readonly="" type="text" value="Jean-Marc KOFFI"/>
+<span class="absolute right-md top-1/2 -translate-y-1/2 material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant uppercase tracking-wider">Numéro CNI</label>
+<input class="w-full px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-body-lg text-on-surface focus:ring-2 focus:ring-secondary outline-none" readonly="" type="text" value="1092 8374 2910"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant uppercase tracking-wider">Pays d'émission</label>
+<div class="flex items-center gap-md px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">public</span>
+<span class="font-body-lg">Cameroun</span>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant uppercase tracking-wider">Date de Naissance</label>
+<div class="flex items-center gap-md px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">calendar_today</span>
+<span class="font-body-lg">14 Janvier 1988</span>
+</div>
+</div>
+</div>
+<div class="pt-lg border-t border-outline-variant">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-md">Analyse de Risque Automatique</h4>
+<div class="grid grid-cols-3 gap-md">
+<div class="p-md rounded-xl bg-surface-container-low border border-outline-variant text-center">
+<div class="text-primary font-headline-md">98%</div>
+<div class="font-label-md text-on-surface-variant">Face Match</div>
+</div>
+<div class="p-md rounded-xl bg-surface-container-low border border-outline-variant text-center">
+<div class="text-primary font-headline-md">OK</div>
+<div class="font-label-md text-on-surface-variant">Watchlist</div>
+</div>
+<div class="p-md rounded-xl bg-surface-container-low border border-outline-variant text-center">
+<div class="text-primary font-headline-md">Vrai</div>
+<div class="font-label-md text-on-surface-variant">Liveness</div>
+</div>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-on-surface-variant uppercase tracking-wider">Notes d'audit internes</label>
+<textarea class="w-full px-md py-sm bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-on-surface focus:ring-2 focus:ring-secondary outline-none h-24 resize-none" placeholder="Ajouter une note facultative sur ce dossier..."></textarea>
+</div>
+</form>
+</div>
+</section>
+<!-- Bottom Fixed Action Bar -->
+<footer class="fixed bottom-0 right-0 w-1/2 bg-white/90 backdrop-blur-md border-t border-outline-variant p-lg z-50 flex items-center justify-between gap-lg shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<button class="flex-1 flex items-center justify-center gap-md py-md px-lg bg-tertiary-container text-on-tertiary-container rounded-xl font-headline-md hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined">block</span>
+<span>Rejeter (Sélection du motif)</span>
+</button>
+<button class="flex-[1.5] flex items-center justify-center gap-md py-md px-lg bg-primary-container text-on-primary font-headline-md rounded-xl hover:opacity-90 shadow-lg shadow-primary-container/20 transition-all active:scale-95">
+<span class="material-symbols-outlined">verified</span>
+<span>Approuver l'Identité (VÉRIFIÉ)</span>
+</button>
+</footer>
+</main>
+<script>
+        // Simple micro-interaction for document hover
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Toggle focus state animation on input (visual only)
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.02]');
+                input.parentElement.style.transition = 'all 0.2s ease-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.02]');
+            });
+        });
+    </script>
+</body></html>

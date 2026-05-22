@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tontine Voyage 2024 - Nkap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#8c0053",
+                        "on-primary-fixed-variant": "#004e5c",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-low": "#eff4f7",
+                        "surface-container": "#e9eff1",
+                        "on-primary-container": "#00424f",
+                        "tertiary-fixed": "#ffd9e4",
+                        "primary-fixed-dim": "#4cd7f6",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e3e9eb",
+                        "on-secondary-fixed": "#002113",
+                        "primary-container": "#06b6d4",
+                        "surface-tint": "#00687a",
+                        "surface-dim": "#d5dbdd",
+                        "surface-variant": "#dee3e6",
+                        "inverse-primary": "#4cd7f6",
+                        "primary": "#00687a",
+                        "outline": "#6d797d",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#ecf2f4",
+                        "surface-container-highest": "#dee3e6",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "outline-variant": "#bcc9cd",
+                        "background": "#f5fafc",
+                        "inverse-surface": "#2b3133",
+                        "surface": "#f5fafc",
+                        "on-secondary-container": "#00714d",
+                        "on-primary-fixed": "#001f26",
+                        "on-surface": "#171d1e",
+                        "secondary": "#006c49",
+                        "on-secondary-fixed-variant": "#005236",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#b4136d",
+                        "tertiary-container": "#ff79b4",
+                        "on-tertiary-fixed": "#3e0022",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb0cd",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#3d494c",
+                        "on-tertiary-container": "#780047",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#171d1e",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed": "#acedff",
+                        "surface-bright": "#f5fafc",
+                        "custom-emerald": "#10B981",
+                        "custom-magenta": "#EC4899"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "8px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "container-padding-mobile": "16px",
+                        "base": "8px",
+                        "stack-sm": "8px",
+                        "container-padding-desktop": "32px",
+                        "gutter": "16px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-badge-magenta {
+            background-color: rgba(236, 72, 153, 0.1);
+            color: #EC4899;
+        }
+        .status-badge-green {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container">
+<!-- Top App Bar -->
+<header class="bg-surface sticky top-0 z-40 flex items-center justify-between px-container-padding-mobile py-4 w-full">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-150 flex items-center">
+<span class="material-symbols-outlined text-primary text-[28px]">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Tontine Voyage 2024</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional and friendly headshot of a young entrepreneur in a modern, brightly lit office environment. The lighting is warm and natural, casting soft shadows. He wears a clean, minimalist white shirt, reflecting a light-mode fintech aesthetic. The background is slightly blurred, focusing on his confident and trustworthy expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQYaZ6xlWnaZZB0SQ0LCcTzqn5d59y67QjxCEFX6cCqn1_iTyXZDY59QddnyQC45JmQPhuLpDVQJN-6D0uKjrjEDtD3yF0UuCMww9MeFYl9Jv0ju92zPeXEgj-xPyg--ONzeCcio4Li2xug5OGILuhq_OR8GQFcR7tIiO4yvoDx1Vt_UXgBUC1crWAnUFdVgAWpJAHyr1piEpY42bmHkAi3i0x41Az5D1Y3L23vWY0WZRfDZ964TvgpIbmeVY_D4UOgPCh-a5mLJ8"/>
+</div>
+</header>
+<main class="px-container-padding-mobile pb-32">
+<!-- Pot Section -->
+<section class="mt-4 text-center py-6 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(71,85,105,0.05)]">
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">VALEUR TOTALE DE LA CAGNOTTE</p>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-custom-emerald mt-1 font-black">1 250 000 FCFA</h2>
+<!-- Toggle Switch -->
+<div class="mt-6 inline-flex p-1 bg-surface-container rounded-full">
+<button class="px-6 py-2 rounded-full font-label-md text-label-md transition-all duration-200 text-on-surface-variant hover:text-on-surface">
+                    Statistiques
+                </button>
+<button class="px-6 py-2 rounded-full font-label-md text-label-md bg-white text-primary shadow-sm transition-all duration-200">
+                    Membres
+                </button>
+</div>
+</section>
+<!-- Transparency Register / Member List -->
+<section class="mt-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Registre de transparence</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">12 Membres</span>
+</div>
+<div class="space-y-stack-sm">
+<!-- Member Row 1 -->
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-[0px_4px_20px_rgba(71,85,105,0.05)] border border-surface-container">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A closeup portrait of a smiling woman in a minimalist, bright studio setting with soft cyan accents. Her expression conveys reliability and financial stability. The overall aesthetic is clean and modern, following a light-mode interface design with high-key lighting and professional clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPrpzusJzYYr-29wNWCN_sXL1SGe0B274jnhtY8O5Qa2TBqI2eNjB7Hsgqi15i5f8rFT3cOSw06luatvfgoi16X9-yAb_luyUC1AXcre3g8St190krnKErcPf_-s4gD0gg1ZrK-mxDmDW93qf7T5R5pttDlusFsgZSdLRO734ZMZSlo_3zSSx4GLybyCzn239ZUt5bpVHeRCgKxUOvB143ck7W5gnm5qaCOUQjfEWGZw0ChGBLWQtOwl-PCSA5uSFDU-bQy_CAJiU"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Sarah Douala</p>
+<p class="font-body-sm text-on-surface-variant">Chef de groupe</p>
+</div>
+</div>
+<div class="flex items-center gap-1 status-badge-green px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Cotisé</span>
+</div>
+</div>
+<!-- Member Row 2 (Late) -->
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-[0px_4px_20px_rgba(71,85,105,0.05)] border border-surface-container">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a young man against a soft neutral background. The lighting is diffused and professional, matching a minimalist fintech application's visual language. He has a calm, neutral expression. The image quality is crisp with a focus on human connection and digital trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLOfuj391UrOSBSAPmsrzWvSlLAq3nU-AFMlG36xuUXimwLIntdoHchErAHYm-qqkgxKx6nBZlsBxL5feNZiRqxXmkMP5BXBXLuVavZ7IszdPIsFSXTewsBMGeWLdERWzUutpVkLxSXvO-LUZuY2BeygbKIBST5GkIyRkHlU0IXHqU_DEelltgedPe9-jAzepEg3cCpXQNFIAXiuHUBq8jd0aYeEOonlh-5IPq2IaQLpRGuJNLxe1HFIVptRm6X-Ph0U0pWYonEos"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Jean-Pierre N.</p>
+<p class="font-body-sm text-on-surface-variant">Membre</p>
+</div>
+</div>
+<div class="status-badge-magenta px-3 py-1 rounded-full">
+<span class="font-label-md text-label-md">En retard +10% Pénalité</span>
+</div>
+</div>
+<!-- Member Row 3 -->
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-[0px_4px_20px_rgba(71,85,105,0.05)] border border-surface-container">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Detailed portrait of a professional woman in a bright, modern interior space. Sunlight filters through large windows, creating a clean and airy light-mode feel. The composition is minimalist, emphasizing a high-trust financial environment. Her attire is professional and simple, aligning with a premium app design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbvn8mCAZTnD80YrxNjJbFhhO86vi3Pe9VOdVOQ33hHe--DoVdnmrV0uF9-i6TXqrf0R5Zy5_BXIYznoXgbm0WasC_2EJtOzPa4X39auO4c6V2dHNufC9h_NMSKHApZT9LpCsYpzqSRZFUEGcxoX4M112eYca2MN4uGd6oXN_uPl4h-RPxEUgk-LIRWXWSKEAgTFh9Tc-Bm66VXYiTLk286MhGqK4vsmM_Hb9oG9uUgyZjXK9BSYW61DJ-SrRZB6UPmED9t3MkfZc"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Amina Bello</p>
+<p class="font-body-sm text-on-surface-variant">Membre</p>
+</div>
+</div>
+<div class="flex items-center gap-1 status-badge-green px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Cotisé</span>
+</div>
+</div>
+<!-- Member Row 4 -->
+<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-[0px_4px_20px_rgba(71,85,105,0.05)] border border-surface-container">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Close-up of a smiling man in a clean, high-key lighting setup. The background is a soft slate gray, maintaining the color palette of a modern fintech platform. The atmosphere is optimistic and trustworthy. Professional photography style with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-gfrhSWTyug4ucPdSGlvzTZiWNKf1DqtdNS5_fHSMzyq6F8TOIWZ9H3zSSBT8c1vsNAlTkTfHwLilLrhFBUFWHBMf1YyGWNWzNU0FzqVUeAPyjsDvSbqBqxG6gsen7_UEacwIkG1BB2oM1IZ8j00ei-TvYD0SODLl8gUjW_Fyt3VBPvf7Sf-SAC3TidNQjIFe1HaiKou86SupgCFE1DG6eeWTXK3n7mhm5wrzV3V54v41AcjXXayh6IQuCOlUtOGLqTjHmcpL_ps"/>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Marc Etoundi</p>
+<p class="font-body-sm text-on-surface-variant">Membre</p>
+</div>
+</div>
+<div class="flex items-center gap-1 status-badge-green px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Cotisé</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Action Bar -->
+<div class="fixed bottom-0 left-0 w-full p-4 bg-white/80 backdrop-blur-lg border-t border-surface-container z-50">
+<div class="flex items-center gap-3 max-w-md mx-auto">
+<button class="flex items-center justify-center gap-2 px-4 py-4 rounded-xl bg-surface-container-low text-primary-container font-semibold transition-all active:scale-95 duration-150">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-body-md">Discuter</span>
+</button>
+<button class="flex-1 py-4 rounded-xl bg-custom-emerald text-white font-bold shadow-lg shadow-emerald-500/20 transition-all active:scale-95 duration-150">
+                Cotiser maintenant (50 000 FCFA)
+            </button>
+</div>
+</div>
+<!-- Bottom Navigation (from Shared Components, mapped to 'Tontines' active) -->
+<nav class="fixed bottom-0 left-0 w-full z-[60] bg-surface-container-lowest shadow-lg flex justify-around items-center py-2 px-4 rounded-t-xl md:hidden translate-y-full transition-transform duration-300" id="bottomNav">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Accueil</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Tontines</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Bourse</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the list items
+        document.querySelectorAll('div[class*="shadow-"]').forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.style.transform = 'scale(0.98)';
+                item.style.transition = 'transform 0.15s ease-out';
+            });
+            item.addEventListener('touchend', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+
+        // Hide navigation on scroll down, show on scroll up for more focus
+        let lastScrollTop = 0;
+        const footer = document.querySelector('.fixed.bottom-0');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop) {
+                footer.style.transform = 'translateY(100%)';
+                footer.style.transition = 'transform 0.3s ease-in-out';
+            } else {
+                footer.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body></html>

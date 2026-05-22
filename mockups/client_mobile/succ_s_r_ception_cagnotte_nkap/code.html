@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap - Succès Cagnotte</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #10B981;
+            border-radius: 2px;
+            animation: fall linear forwards;
+            z-index: 10;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        .blur-backdrop {
+            backdrop-filter: blur(8px);
+            background-color: rgba(23, 29, 30, 0.4);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d5dbdd",
+                      "inverse-on-surface": "#ecf2f4",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#b4136d",
+                      "primary-fixed-dim": "#4cd7f6",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#4cd7f6",
+                      "on-secondary-container": "#00714d",
+                      "tertiary-fixed-dim": "#ffb0cd",
+                      "on-tertiary-fixed": "#3e0022",
+                      "primary-fixed": "#acedff",
+                      "primary-container": "#06b6d4",
+                      "on-primary-container": "#00424f",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#bcc9cd",
+                      "surface-container-high": "#e3e9eb",
+                      "surface-bright": "#f5fafc",
+                      "background": "#f5fafc",
+                      "on-background": "#171d1e",
+                      "secondary-fixed": "#6ffbbe",
+                      "surface-container-low": "#eff4f7",
+                      "tertiary-container": "#ff79b4",
+                      "surface-variant": "#dee3e6",
+                      "surface": "#f5fafc",
+                      "secondary": "#006c49",
+                      "on-tertiary-fixed-variant": "#8c0053",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#6cf8bb",
+                      "on-primary-fixed": "#001f26",
+                      "primary": "#00687a",
+                      "on-secondary-fixed": "#002113",
+                      "surface-container-highest": "#dee3e6",
+                      "on-primary-fixed-variant": "#004e5c",
+                      "surface-tint": "#00687a",
+                      "surface-container": "#e9eff1",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#ffd9e4",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#3d494c",
+                      "inverse-surface": "#2b3133",
+                      "on-tertiary-container": "#780047",
+                      "outline": "#6d797d",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-surface": "#171d1e",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "container-padding-mobile": "16px",
+                      "stack-sm": "8px",
+                      "gutter": "16px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "container-padding-desktop": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Hanken Grotesk"],
+                      "body-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Hanken Grotesk"],
+                      "display-lg-mobile": ["Hanken Grotesk"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Dashboard Background (Blurred Content Canvas) -->
+<div class="fixed inset-0 z-0 flex flex-col">
+<!-- TopAppBar Placeholder Style from JSON -->
+<header class="flex justify-between items-center px-container-padding-mobile py-4 w-full bg-surface">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nkap</h1>
+</div>
+<span class="material-symbols-outlined text-primary">notifications</span>
+</header>
+<main class="flex-1 px-4 pt-6 space-y-6">
+<!-- Greeting -->
+<section>
+<p class="font-body-sm text-on-surface-variant">Bonjour, Marc</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Tableau de bord</h2>
+</section>
+<!-- Cards Layout (Simulated) -->
+<div class="grid grid-cols-1 gap-4">
+<div class="p-6 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(71,85,105,0.05)]">
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Solde Total</p>
+<p class="font-display-lg-mobile text-display-lg-mobile text-primary mt-1">245 000 FCFA</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(71,85,105,0.05)]">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+<p class="font-body-sm text-on-surface-variant mt-2">Cagnottes</p>
+<p class="font-headline-sm text-headline-sm">3 Actives</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(71,85,105,0.05)]">
+<span class="material-symbols-outlined text-tertiary">group</span>
+<p class="font-body-sm text-on-surface-variant mt-2">Tontines</p>
+<p class="font-headline-sm text-headline-sm">12 Membres</p>
+</div>
+</div>
+<!-- Transaction List Simulation -->
+<div class="space-y-4 pt-2">
+<h3 class="font-headline-sm text-headline-sm">Transactions récentes</h3>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">shopping_cart</span>
+</div>
+<div>
+<p class="font-body-md font-semibold">Supermarché Casino</p>
+<p class="font-label-md text-on-surface-variant">Hier, 14:20</p>
+</div>
+</div>
+<p class="font-body-md font-bold text-on-surface">-12 500 F</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Placeholder from JSON -->
+<nav class="fixed bottom-0 w-full z-40 flex justify-around items-center px-4 py-2 bg-surface">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1">
+<span class="material-symbols-outlined">send</span>
+<span class="font-label-md text-label-md">Transfer</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1">
+<span class="material-symbols-outlined">credit_card</span>
+<span class="font-label-md text-label-md">Cards</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+</div>
+<!-- SUCCESS MODAL OVERLAY -->
+<div class="fixed inset-0 z-50 flex items-center justify-center px-6 blur-backdrop transition-all duration-500 opacity-100" id="modalOverlay">
+<div class="absolute inset-0 pointer-events-none" id="confettiContainer"></div>
+<!-- Modal Card -->
+<div class="bg-surface-container-lowest w-full max-w-sm rounded-[24px] p-8 shadow-[0px_10px_40px_rgba(0,0,0,0.15)] flex flex-col items-center text-center animate-in fade-in zoom-in duration-300 relative overflow-hidden">
+<!-- Success Icon Header -->
+<div class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-[32px]">celebration</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2 px-2">
+                Félicitations ! C'est votre tour de bouffe la tontine
+            </h2>
+<!-- QR Code Section -->
+<div class="my-6 p-4 bg-white rounded-2xl shadow-sm border border-surface-variant relative">
+<!-- QR Code Visualization -->
+<div class="w-48 h-48 bg-white relative flex items-center justify-center">
+<!-- Complex QR Pattern with Canvas/Image Simulation -->
+<img alt="QR Code" class="w-full h-full" data-alt="A sharp, minimalist black and white QR code centered on a clean white background. In the exact center of the QR code, there is a circular logo overlay featuring a stylized, professional fintech emblem. The QR code is perfectly squared and intended for a modern banking application's digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeHi1wGAx_ahtslGqmGDh2jOKLixg9dBEKfhRcwtrU9lPzYIoxEjDsJxc9Fe_4fm_9st0v0GpuOdZ_rZTN849zRLwJ4t250ZFShQ5AsVJyiAet510RgWp3QCY32FhBll2IR6Iuy20X-YszK9HMAPwv-UhGhpzOe0KZ8amnLyVBqhgD1RJOZl9k8Jgg5cssTAFl-42B7_gIrd5ePeFClrYblG5rQSnCDhhATnYWNt38Brk6z1lS1ys7SYaUV-pMx-xEfzL0HSRXnsQ"/>
+<!-- Center Logo Overlay -->
+<div class="absolute w-12 h-12 bg-white rounded-lg p-1.5 shadow-md flex items-center justify-center">
+<img alt="Nkap Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uiNVCLjgQIixXxzfjmAHhIGg_3Nf3v9dawnkjI-brZB8pVs7j6crG4DT_2egG_6dnGCW0ULOOxFFYzYnh5wc5jRjoiRFU1SiPhFkhv1iB34Mfbp912HdAhxAspttrWvKWGF2nEkJ8W7knfstjJeKmJDuKlhnFWP3rw3bbzZ5ZTVbx0AAZZvvWBrA_SlHZasshPhze2XvcNVDWlOIkqL8eOrWDY5qicSJaeZGLng-2Arp2hwUvpUnge-xeI"/>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-8 px-4 leading-relaxed">
+                Présentez ce QR Code chez le Partenaire pour récupérer votre marchandise, ou utilisez-le pour valider votre virement bancaire.
+            </p>
+<!-- Action Button -->
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-headline-sm hover:opacity-90 active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20" onclick="closeModal()">
+                Fermer
+            </button>
+<!-- Background Aesthetic Touches -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-12 -left-12 w-32 h-32 bg-primary-container/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+<script>
+        function closeModal() {
+            const modal = document.getElementById('modalOverlay');
+            modal.style.opacity = '0';
+            modal.style.pointerEvents = 'none';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+        }
+
+        // Particle/Confetti Effect
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#10B981', '#06b6d4', '#acedff', '#ffffff'];
+            
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Random position and timing
+                const left = Math.random() * 100;
+                const delay = Math.random() * 3;
+                const duration = 2 + Math.random() * 3;
+                const size = 5 + Math.random() * 8;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                confetti.style.left = `${left}%`;
+                confetti.style.top = `-20px`;
+                confetti.style.backgroundColor = color;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.animationDelay = `${delay}s`;
+                confetti.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(confetti);
+            }
+        }
+
+        // Initialize particles on load
+        window.addEventListener('DOMContentLoaded', () => {
+            createConfetti();
+            // Loop confetti every 6 seconds for continuous celebration feel
+            setInterval(() => {
+                if(!document.getElementById('modalOverlay').classList.contains('hidden')) {
+                    document.getElementById('confettiContainer').innerHTML = '';
+                    createConfetti();
+                }
+            }, 6000);
+        });
+    </script>
+</body></html>

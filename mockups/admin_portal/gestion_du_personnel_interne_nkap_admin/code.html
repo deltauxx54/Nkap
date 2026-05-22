@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap Admin - Staff Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#57dffe",
+                    "on-primary-fixed": "#002113",
+                    "primary": "#006c49",
+                    "on-secondary-fixed": "#001f26",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#005236",
+                    "surface-tint": "#006c49",
+                    "surface-container": "#e5eeff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffd9e4",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3c4a42",
+                    "inverse-surface": "#213145",
+                    "on-tertiary-container": "#740043",
+                    "outline": "#6c7a71",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "on-surface": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#cbdbf5",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#b4136d",
+                    "primary-fixed-dim": "#4edea3",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#4edea3",
+                    "on-secondary-container": "#006172",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "on-tertiary-fixed": "#3e0022",
+                    "primary-fixed": "#6ffbbe",
+                    "primary-container": "#10b981",
+                    "on-primary-container": "#00422b",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#bbcabf",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "background": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "secondary-fixed": "#acedff",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-container": "#ff72b1",
+                    "surface-variant": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "secondary": "#00687a",
+                    "on-tertiary-fixed-variant": "#8c0053"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "grid-margin": "40px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "grid-gutter": "20px"
+            },
+            "fontFamily": {
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display": ["Hanken Grotesk"],
+                    "caption": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "title-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #ffffff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .permission-card:hover {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface">
+<!-- SIDE NAVIGATION RAIL -->
+<aside class="w-[260px] h-full fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-display text-display text-primary">Nkap</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Super-Admin Console</p>
+</div>
+<nav class="flex-1">
+<ul class="space-y-sm px-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg border-l-4 border-secondary bg-surface-container text-primary font-bold" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Tontines</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label-md text-label-md">Transactions</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md text-label-md">Fraud/Alerts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-lg pt-lg border-t border-outline-variant mt-auto">
+<div class="flex items-center gap-md">
+<img alt="Super-Admin Profile" class="w-10 h-10 rounded-full object-cover bg-surface-container-high" data-alt="A professional headshot of a senior financial administrator in a clean, modern office environment. He is wearing a crisp white shirt and navy blazer. The lighting is soft and even, characteristic of a high-end corporate photoshoot. The overall atmosphere is authoritative and trustworthy, fitting for a banking super-admin platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDouUpKadPxE0peheZ0jbg1agfQOdV38uoHoYV2-17ODs4zf6xdG1hkyfoFHb1JX0Nmtdrz5OWixxIKjjRjS_AvTFUYnZ99tr-piwHjZVO5xWHek3BrDbFJMusUAZ3W7fJbhoTwpDpa4bL2NFkxPyyTTEFulHnGyzi9fn9WyMCUru8JoF_9hxcRINQuq10c6ZIMISeWggbrqY9I3DGj_FEBH0l1GcNeANQcUy1pV8u3tkP8o-CcRxDglH89d_aX14fig5nRHzJIYxo"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Admin Principal</p>
+<p class="font-caption text-caption text-outline">Connecté</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TOP NAVIGATION BAR -->
+<header class="flex justify-between items-center h-16 px-grid-margin ml-[260px] sticky top-0 bg-surface-container-low border-b border-outline-variant z-40">
+<div class="flex items-center bg-surface-container rounded-full px-md py-xs w-96 border border-outline-variant">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full ml-xs" placeholder="Rechercher un membre du staff..." type="text"/>
+</div>
+<div class="flex items-center gap-lg">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+</div>
+</header>
+<!-- MAIN CONTENT AREA -->
+<main class="ml-[260px] p-grid-margin min-h-[calc(100vh-64px)]">
+<!-- Header Section -->
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Gestion du Staff Interne</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Gérez les accès et les permissions de vos collaborateurs Sub-Admins.</p>
+</div>
+<!-- Asymmetric Layout Grid -->
+<div class="grid grid-cols-12 gap-grid-gutter items-start">
+<!-- LEFT SECTION: Sub-Admin List (4 Columns) -->
+<section class="col-span-12 lg:col-span-4 space-y-md">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Actifs (8)</span>
+<button class="text-primary font-label-md text-label-md flex items-center gap-xs hover:underline">
+<span class="material-symbols-outlined text-[16px]">add</span> Ajouter
+                    </button>
+</div>
+<div class="space-y-sm overflow-y-auto max-h-[716px] pr-sm">
+<!-- Staff Item 1 (Selected) -->
+<div class="flex items-center gap-md p-md bg-surface-container-low border-2 border-secondary rounded-xl cursor-pointer group transition-all">
+<img alt="Sub-Admin Profile" class="w-12 h-12 rounded-xl object-cover" data-alt="A professional portrait of a woman in her late 30s, dressed in business attire. She exudes confidence and calm expertise. The background is a clean, minimalist corporate setting with soft natural light. The aesthetic is focused, precise, and highly professional, consistent with a financial supervisor role." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3VPHiZo6WXU9M5MhT4X6gj5NOQzWm-42PEAJNaqHSTieAwNmsRbCx4D_8kvb9hC617NkMrZ_luG_oppZiEeHWpctGCBcrp1E7BcCkna1asQnvajGlLkg8QBPlqBZoFqqwni2h6i_AwfrGFvsWing8W7pE6NLNNVWczvgZnUhUg6FphDypJ4WI54hqM9IRc3Nu1TGNCt2HXjMJvkq2NbY0CRPLc0iZFrRVJpUf8_2wzA78utf_88m6ubnU01IcO8Y3ElOCYsB4oCc"/>
+<div class="flex-1">
+<h4 class="font-title-lg text-title-lg text-on-surface">Marie-Louise Ngo</h4>
+<span class="inline-block px-sm py-[2px] bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-lg">Sous-Admin Conformité</span>
+</div>
+<span class="material-symbols-outlined text-secondary">chevron_right</span>
+</div>
+<!-- Staff Item 2 -->
+<div class="flex items-center gap-md p-md bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-all">
+<img alt="Sub-Admin Profile" class="w-12 h-12 rounded-xl object-cover" data-alt="A portrait of a male professional in a modern office environment. He has a friendly yet focused expression. The lighting is bright and airy, symbolizing transparency and growth. He wears a smart casual outfit, fitting for a central treasurer role in a fintech company." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr2Fh4UWHOWCOqPSFyP2PAnj0KZmh97iv1eelBm3EvRBj1Am4I0q7qFzZRCPRjm0etAVkVgShcg4OvnKlIfNrj50BzutpB7u9aBLIlfYpJLMwnogT-sPZ3UgTrtaTlcpoUDoVPij5YtRPwfJVyH6sTotZzX5fGu8UYgYXw4tSBCKbQPLNPvgqVqE6cSWKpW1Y8Av-ZGD82x58Gc7f_vPvPUnsXJ0mtpTbdIrbae1pDLopUTOdmgOY7JS8G0F0fYzU_P5V0ir1ZZeM"/>
+<div class="flex-1">
+<h4 class="font-title-lg text-title-lg text-on-surface">Jean-Pierre Ebong</h4>
+<span class="inline-block px-sm py-[2px] bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-lg">Trésorier Central</span>
+</div>
+</div>
+<!-- Staff Item 3 -->
+<div class="flex items-center gap-md p-md bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-all">
+<img alt="Sub-Admin Profile" class="w-12 h-12 rounded-xl object-cover" data-alt="A close-up professional headshot of a young woman with a focused and capable expression. She represents the tech-savvy support team of a high-growth fintech. The image is crisp, with neutral colors and professional studio lighting, emphasizing clarity and service readiness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7wZLVgpK-mFvfwp6D-t9BLAr-U2aUJVf76eIdwoJ8TsUnxLy0czRlmoAg4w0H-ffd0U5i5a64jXLgBN2FXsUveTvyoNmjpKh4aea0vcoAJyefKAWOZRRYRatRDY8CHOtG9oNgxtQ3fc0-p3cE5jJu4pO1LQ3ewKwmYz3_XRkRg4BYVRoINh3PFknvIhLMJ1eAQvbT-NDSjYyfGyvD3SgMMY2OXokqLze04i2bbqBR5Mjcr-hWI01VMGjqQ4-RTyQsdMq0BrcpNmg"/>
+<div class="flex-1">
+<h4 class="font-title-lg text-title-lg text-on-surface">Sarah Moukoko</h4>
+<span class="inline-block px-sm py-[2px] bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-lg">Sous-Admin Support</span>
+</div>
+</div>
+<!-- Staff Item 4 -->
+<div class="flex items-center gap-md p-md bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container-low transition-all">
+<img alt="Sub-Admin Profile" class="w-12 h-12 rounded-xl object-cover" data-alt="A portrait of an experienced professional man in a formal setting. He conveys authority and stability. The lighting is subtle but defining, highlighting his role as a senior staff member. The aesthetic is corporate, clean, and trustworthy, with a soft cool-gray background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtC5OBYx9YpZc0qw5Vl31eY9UdONcY2HsdFHRtPy0Ie0QAlSlVZ4b27pz0tqmvOCscqdwy6Srf_EqLlMH4s5xscyiIOve5sYf-c08NDIFKMhVdlrUSH134Z0VFS9qsP2acuOsoN3_gLqecCtTXCtTgnFvKEDh0ahvI2uD4kPZ0IQVVPf4_73m0BoKEf5fBVlzRX_RcBpJPZQnJk6pBoEgvIOELm3W3xrbywWLhJNdsACK4HiYZrmC9AKpVW01FBjlbg0qJKITQ7Ng"/>
+<div class="flex-1">
+<h4 class="font-title-lg text-title-lg text-on-surface">Emmanuel Tobi</h4>
+<span class="inline-block px-sm py-[2px] bg-surface-container-highest text-on-surface-variant font-label-md text-label-md rounded-lg">Analyste Risque</span>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT SECTION: Permissions Panel (8 Columns) -->
+<section class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+<!-- Panel Header -->
+<div class="p-lg bg-surface-container-high flex items-center justify-between border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-14 h-14 rounded-full border-4 border-surface-container-lowest overflow-hidden">
+<img alt="Selected Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzqO1FdzqofI0hyCG1pxfwEk0rs3Ni5dcAZBYOnGl2x8hRG-ouuAUDUa2NTa90h3UulDwCXWvEWVxJhYiz_-BXgHEqwPSMglozxxCf7LYgFXGjnsLIzUUkja1fKk8ng-udLPT05sCLo8dJm_-151uYZdtOX_JxWQQWOtchaApbp7_v3--7283D7pPGS89Y3oxxID_q7WynsCjyXXxRt-eigiQ9l_muiqKIGznzl00K0CtRhsXTw76LI8eQ2NeW8oEhdjU3_6HcHpw"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Détails des Permissions: Marie-Louise Ngo</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Dernière activité: Aujourd'hui, 14:22</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="p-sm text-error hover:bg-error-container rounded-full transition-colors">
+<span class="material-symbols-outlined">block</span>
+</button>
+</div>
+</div>
+<!-- Permissions Grid -->
+<div class="p-lg flex-1">
+<h4 class="font-label-md text-label-md text-outline uppercase tracking-wider mb-lg">Modules d'accès autorisés</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Permission 1 -->
+<label class="permission-card flex items-start gap-md p-lg bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer transition-all hover:border-secondary">
+<div class="relative flex items-center pt-1">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Valider les CNI (KYC)</p>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">Autoriser la vérification et l'approbation des pièces d'identité des utilisateurs.</p>
+</div>
+</label>
+<!-- Permission 2 -->
+<label class="permission-card flex items-start gap-md p-lg bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer transition-all hover:border-secondary">
+<div class="relative flex items-center pt-1">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Gérer la Blacklist Centrale</p>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">Capacité à bannir ou restreindre des comptes suspects au niveau national.</p>
+</div>
+</label>
+<!-- Permission 3 -->
+<label class="permission-card flex items-start gap-md p-lg bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer transition-all hover:border-secondary">
+<div class="relative flex items-center pt-1">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Consulter les Revenus Financiers</p>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">Accès aux rapports financiers, commissions et flux de trésorerie globaux.</p>
+</div>
+</label>
+<!-- Permission 4 -->
+<label class="permission-card flex items-start gap-md p-lg bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer transition-all hover:border-secondary">
+<div class="relative flex items-center pt-1">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Modérer le Catalogue Public</p>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">Vérification des annonces et services publiés par les marchands et tontines.</p>
+</div>
+</label>
+<!-- Permission 5 (Extra) -->
+<label class="permission-card flex items-start gap-md p-lg bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer transition-all hover:border-secondary">
+<div class="relative flex items-center pt-1">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Support Ticket Level 2</p>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">Résoudre les litiges complexes nécessitant des remboursements ou annulations.</p>
+</div>
+</label>
+<!-- Permission 6 (Extra) -->
+<label class="permission-card flex items-start gap-md p-lg bg-surface-container-lowest border border-outline-variant rounded-xl cursor-pointer transition-all hover:border-secondary">
+<div class="relative flex items-center pt-1">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">API Logs Access</p>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">Visualisation technique des échanges avec les passerelles de paiement partenaires.</p>
+</div>
+</label>
+</div>
+<!-- Danger Zone -->
+<div class="mt-xl p-md border border-error-container bg-error-container/10 rounded-xl">
+<p class="font-label-md text-label-md text-error flex items-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-[16px]">warning</span> ZONE DE SÉCURITÉ
+                            </p>
+<p class="font-caption text-caption text-on-surface-variant">La modification des permissions KYC ou Blacklist est enregistrée dans les logs d'audit de sécurité.</p>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-lg bg-surface-container-high border-t border-outline-variant flex justify-end gap-md">
+<button class="px-lg py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+                            Réinitialiser
+                        </button>
+<button class="px-lg py-sm bg-primary-container text-on-primary-container font-headline-md text-label-md rounded-lg hover:brightness-95 active:scale-[0.98] transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                            Enregistrer les modifications
+                        </button>
+</div>
+</div>
+</section>
+</div>
+<!-- System Status Footer (Visual fluff for super-admin dashboard feel) -->
+<footer class="mt-xl flex justify-between items-center text-outline font-caption text-caption">
+<div class="flex gap-lg">
+<span>Système: v2.4.1-stable</span>
+<span>Dernière sauvegarde: il y a 12 min</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span>Serveur Central (Douala): Actif</span>
+</div>
+</footer>
+</main>
+<script>
+        // Simple micro-interaction for list item selection
+        document.querySelectorAll('section.col-span-12.lg\\:col-span-4 > div.space-y-sm > div').forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active state from all
+                document.querySelectorAll('section.col-span-12.lg\\:col-span-4 > div.space-y-sm > div').forEach(i => {
+                    i.classList.remove('border-2', 'border-secondary', 'bg-surface-container-low');
+                    i.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+                    const icon = i.querySelector('.material-symbols-outlined');
+                    if(icon) icon.remove();
+                });
+                
+                // Add active state to clicked
+                item.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+                item.classList.add('border-2', 'border-secondary', 'bg-surface-container-low');
+                
+                // Add chevron icon
+                const chevron = document.createElement('span');
+                chevron.className = 'material-symbols-outlined text-secondary';
+                chevron.innerText = 'chevron_right';
+                item.appendChild(chevron);
+            });
+        });
+
+        // Toggle animations for checkboxes
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const card = e.target.closest('.permission-card');
+                if(e.target.checked) {
+                    card.classList.add('border-secondary');
+                } else {
+                    card.classList.remove('border-secondary');
+                }
+            });
+        });
+    </script>
+</body></html>

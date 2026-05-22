@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap Partner Portal - Logistics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#b4136d",
+                    "primary-container": "#10b981",
+                    "on-secondary-container": "#006172",
+                    "on-primary-fixed": "#002113",
+                    "surface-variant": "#d3e4fe",
+                    "secondary-container": "#57dffe",
+                    "on-primary-fixed-variant": "#005236",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "on-primary-container": "#00422b",
+                    "surface-container-low": "#eff4ff",
+                    "on-background": "#0b1c30",
+                    "outline-variant": "#bbcabf",
+                    "on-tertiary-fixed": "#3e0022",
+                    "on-tertiary-container": "#740043",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#3c4a42",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container": "#e5eeff",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#00687a",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#acedff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "inverse-primary": "#4edea3",
+                    "surface": "#f8f9ff",
+                    "tertiary-fixed": "#ffd9e4",
+                    "inverse-surface": "#213145",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "surface-container-high": "#dce9ff",
+                    "primary-fixed": "#6ffbbe",
+                    "outline": "#6c7a71",
+                    "primary-fixed-dim": "#4edea3",
+                    "primary": "#006c49",
+                    "on-surface": "#0b1c30",
+                    "tertiary-container": "#ff72b1",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed": "#001f26",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "surface-tint": "#006c49"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "grid-margin": "40px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "grid-gutter": "20px",
+                    "xs": "4px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "title-lg": ["Hanken Grotesk"],
+                    "display": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "caption": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; background-color: #ffffff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+        .scan-overlay { background: linear-gradient(0deg, transparent 45%, #10b981 50%, transparent 55%); background-size: 100% 400%; animation: scan 3s infinite linear; }
+        @keyframes scan { 0% { background-position: 0% 100%; } 100% { background-position: 0% 0%; } }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nkap Partners</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Certified Portal</p>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<div class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</div>
+<!-- Active Tab: Inventory (since it's a catalogue/logistics page) -->
+<div class="flex items-center gap-md px-lg py-md text-secondary border-l-4 border-secondary bg-secondary-container/10 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-md text-body-md">Inventory</span>
+</div>
+<div class="flex items-center gap-md px-lg py-md text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Finances</span>
+</div>
+</nav>
+<div class="mt-auto px-lg flex flex-col gap-xs">
+<button class="mb-md bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:brightness-110 transition-all">Support</button>
+<div class="flex items-center gap-md py-sm text-on-surface-variant hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-md py-sm text-on-surface-variant hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface flex justify-between items-center px-grid-margin z-40">
+<div class="flex items-center gap-md w-1/2">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 font-body-md text-body-md focus:ring-2 focus:ring-secondary" placeholder="Search product or transaction..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded-full cursor-pointer transition-transform scale-95 active:scale-90" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded-full cursor-pointer transition-transform scale-95 active:scale-90" data-icon="help_outline">help_outline</span>
+</div>
+<div class="flex items-center gap-sm border-l border-outline-variant pl-lg">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface font-bold">Partner Portal</p>
+<p class="font-caption text-caption text-on-surface-variant">Admin Level 4</p>
+</div>
+<img alt="Partner Profile" class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A professional headshot of a business partner in a sharp charcoal suit, set against a blurred corporate office background with cool, neutral lighting. The portrait conveys authority and trustworthiness, fitting a high-level logistics admin persona. The visual style is clean, modern, and follows a light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZFNdW-fRzwX1g0N0TDVGVTk5HXAKiYQaMeWbdgiqWZDiPKFQz4-N_cz5LirIvUJbTqUePEU7ZA5MmP7g8HtOAN-lfd5-4nEUzxCFE27vg4pv-SSGEVuah-bf_S6jdET8uYCm4hGCIA6AHlSKCgObNi0ajLlhzwRMJ5y9gvc3-u5lnYnSkwWdOdiNnnJZr_i7h3E1Iu_EKPtCLpy0u_kZMS4Kka7tfbkvrREibmM5jp8MCWa-pN7Q4GvRres3u7suZt0cN9pifZiw"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-16 min-h-screen p-grid-margin bg-white">
+<!-- Header Page Title -->
+<div class="mb-xl">
+<h2 class="font-display text-display text-on-background">Logistics Management</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage your catalog entries and finalize secure delivery transfers.</p>
+</div>
+<!-- Two-Column Grid Layout -->
+<div class="grid grid-cols-12 gap-grid-gutter">
+<!-- Left Side: Ajouter au Catalogue Form -->
+<section class="col-span-12 lg:col-span-7 bg-surface p-xl rounded-xl border border-outline-variant shadow-sm h-fit">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-container/10 rounded-lg" data-icon="add_box">add_box</span>
+<h3 class="font-headline-md text-headline-md text-on-background">Ajouter au Catalogue</h3>
+</div>
+<form class="space-y-lg">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Product Name</label>
+<input class="w-full border-outline-variant rounded-lg p-md font-body-md text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="e.g. Industrial Solar Generator V2" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Image Upload</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center bg-surface-container-lowest hover:border-secondary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary mb-sm" data-icon="cloud_upload" style="font-size: 48px;">cloud_upload</span>
+<p class="font-body-md text-body-md text-outline">Drag &amp; drop or <span class="text-secondary font-bold underline">browse files</span></p>
+<p class="font-caption text-caption text-outline-variant mt-xs">PNG, JPG up to 10MB</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-grid-gutter">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Standard Price (XAF)</label>
+<div class="relative">
+<input class="w-full border-outline-variant rounded-lg p-md pl-12 font-body-md text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="0.00" type="number"/>
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant font-bold">₣</span>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Nkap Exclusive Price</label>
+<div class="relative">
+<input class="w-full border-primary-container rounded-lg p-md pl-12 font-headline-md text-headline-md text-primary-container bg-primary-container/5 focus:ring-2 focus:ring-primary-container transition-all" placeholder="0.00" type="number"/>
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary-container font-bold">₣</span>
+</div>
+<p class="font-caption text-caption text-primary-container mt-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="info">info</span>
+                                Highlighted for platform priority
+                            </p>
+</div>
+</div>
+<button class="w-full py-md bg-secondary text-on-secondary rounded-lg font-title-lg text-title-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-md shadow-lg shadow-secondary/10" type="button">
+                        Sauvegarder le Produit
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+</section>
+<!-- Right Side: Validation de Livraison Module -->
+<section class="col-span-12 lg:col-span-5 flex flex-col gap-grid-gutter">
+<!-- QR Scanner Frame -->
+<div class="bg-surface p-xl rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-container/10 rounded-lg" data-icon="qr_code_scanner">qr_code_scanner</span>
+<h3 class="font-headline-md text-headline-md text-on-background">Validation de Livraison</h3>
+</div>
+<span class="bg-primary-container text-on-primary-container px-sm py-xs rounded font-label-md text-label-md">LIVE SCANNER</span>
+</div>
+<div class="relative aspect-square w-full bg-black rounded-2xl overflow-hidden border-4 border-surface-container-high group">
+<img alt="QR Code Scan Simulation" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A macro close-up of a delivery package showing a detailed QR code label, with a green digital scanning laser line passing over it. The lighting is clinical and sharp, highlighting the texture of the cardboard and the precision of the scanner. The atmosphere is industrial and tech-focused, representing secure logistics validation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2ITuhMXG9TtDdogEnJdmUyNRBMtl2kgp6e99DoWepCfINoH39tZUs1JDWyohDYIYlqaPZGENGAA29nKtRHsJv3utRCI7a_5jf6HhneUbqYOvQlkWQJVTv7E6WnlZn18YvL5LWJ9UogP7UdgSthChoXSH0Ic1oDWiJ8Z7qDWU8Fdz1QRUEM-GpEeGMKIsc_2szCbKsiNqjm15ZNSGzSNBFDC0KuyyQzbGSVRUKNdWUXnQ7GC_fOGX4KDIdmidbH1npUDp2LOw3nF0"/>
+<div class="absolute inset-0 scan-overlay pointer-events-none"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-48 h-48 border-2 border-primary-container rounded-lg border-dashed opacity-50"></div>
+</div>
+<div class="absolute bottom-4 left-0 right-0 text-center">
+<p class="font-caption text-caption text-white/80 bg-black/40 inline-block px-md py-xs rounded-full">Align QR code within the frame</p>
+</div>
+</div>
+<div class="mt-lg space-y-md">
+<label class="block text-center font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Ou Saisir le Code de Sécurité à 6 chiffres</label>
+<div class="flex justify-between gap-sm">
+<input class="w-12 h-14 border-2 border-outline-variant rounded-lg text-center font-display text-display text-primary bg-surface-container-low focus:border-primary-container focus:ring-0 transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 border-2 border-outline-variant rounded-lg text-center font-display text-display text-primary bg-surface-container-low focus:border-primary-container focus:ring-0 transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 border-2 border-outline-variant rounded-lg text-center font-display text-display text-primary bg-surface-container-low focus:border-primary-container focus:ring-0 transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 border-2 border-outline-variant rounded-lg text-center font-display text-display text-primary bg-surface-container-low focus:border-primary-container focus:ring-0 transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 border-2 border-outline-variant rounded-lg text-center font-display text-display text-primary bg-surface-container-low focus:border-primary-container focus:ring-0 transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 border-2 border-outline-variant rounded-lg text-center font-display text-display text-primary bg-surface-container-low focus:border-primary-container focus:ring-0 transition-all" maxlength="1" type="text"/>
+</div>
+</div>
+</div>
+<!-- Action Button Container -->
+<div class="bg-primary-container/5 border border-primary-container/20 rounded-xl p-lg">
+<div class="flex items-start gap-md mb-lg">
+<span class="material-symbols-outlined text-primary-container mt-1" data-icon="verified_user">verified_user</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-bold">Transfert Sécurisé</p>
+<p class="font-caption text-caption text-on-surface-variant">La validation déclenchera immédiatement le virement bancaire vers votre compte certifié.</p>
+</div>
+</div>
+<button class="w-full py-xl bg-primary-container text-on-primary-container rounded-xl font-headline-md text-headline-md font-extrabold hover:brightness-110 active:scale-[0.97] transition-all shadow-xl shadow-primary-container/20 flex flex-col items-center justify-center leading-tight">
+<span>Valider la Livraison</span>
+<span class="text-sm font-label-md opacity-80 uppercase mt-1">&amp; Déclencher le Virement Bancaire</span>
+</button>
+</div>
+<!-- Recent Activity Feed -->
+<div class="bg-surface p-lg rounded-xl border border-outline-variant">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-md uppercase">Dernières Validations</h4>
+<div class="space-y-sm">
+<div class="flex items-center justify-between py-xs border-b border-outline-variant/30">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md">REF: #99021</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">12,500 XAF</span>
+</div>
+<div class="flex items-center justify-between py-xs border-b border-outline-variant/30">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary-container" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md">REF: #98944</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">45,000 XAF</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Micro-interactions for security code inputs
+        const inputs = document.querySelectorAll('input[maxlength="1"]');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+</body></html>

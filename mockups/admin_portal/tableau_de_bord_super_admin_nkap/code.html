@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nkap Admin Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#002113",
+                    "outline-variant": "#bbcabf",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-container": "#006172",
+                    "on-primary-container": "#00422b",
+                    "surface-bright": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface": "#0b1c30",
+                    "tertiary-container": "#ff72b1",
+                    "on-tertiary-container": "#740043",
+                    "error-container": "#ffdad6",
+                    "outline": "#6c7a71",
+                    "on-secondary-fixed": "#001f26",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "tertiary": "#b4136d",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9ff",
+                    "surface-variant": "#d3e4fe",
+                    "tertiary-fixed": "#ffd9e4",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "primary-fixed-dim": "#4edea3",
+                    "on-surface-variant": "#3c4a42",
+                    "secondary-fixed": "#acedff",
+                    "primary-container": "#10b981",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#4edea3",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#006c49",
+                    "surface-container": "#e5eeff",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "primary-fixed": "#6ffbbe",
+                    "on-primary-fixed-variant": "#005236",
+                    "secondary-container": "#57dffe",
+                    "primary": "#006c49",
+                    "surface-dim": "#cbdbf5",
+                    "on-tertiary-fixed": "#3e0022",
+                    "secondary": "#00687a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "xs": "4px",
+                    "grid-margin": "40px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "grid-gutter": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "title-lg": ["Hanken Grotesk"],
+                    "caption": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "display": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .chart-gradient-emerald { background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0) 100%); }
+        .chart-gradient-magenta { background: linear-gradient(180deg, rgba(236, 72, 153, 0.1) 0%, rgba(236, 72, 153, 0) 100%); }
+        .chart-gradient-cyan { background: linear-gradient(180deg, rgba(6, 182, 212, 0.1) 0%, rgba(6, 182, 212, 0) 100%); }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface flex min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="w-[260px] h-full fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<h1 class="font-display text-display text-primary">Nkap Admin</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Super-Admin Console</p>
+</div>
+<nav class="flex-1 px-sm">
+<ul class="space-y-base">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary border-l-4 border-secondary font-bold bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Tontines</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label-md text-label-md">Transactions</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md text-label-md">Fraud/Alerts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-lg mt-auto pt-lg border-t border-outline-variant">
+<div class="flex items-center gap-md">
+<img alt="Super-Admin Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a high-level corporate administrator in a modern office. The lighting is bright and clean, emphasizing transparency and trust. The background is a soft-focus architectural glass office, aligning with a professional super-admin aesthetic. The man wears a sleek, dark suit, projecting authority and financial expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSpqfsVC_toXcKsvuwaTnhvsNgOC0-nhql7gWDfKBru1DCjqO7Q5KBu8ZIGpQl6OTVpd1G88i1fv0xcVVQB8t_S8RiRdiXQk2_M3rDwuh0VuAC-3Ofjik6ETYVgPKy_I7r2lDESgRc6lPW4ss4r8qEAMbEiDKLI0cd1684ME047-O71k43qiVgqgsPvEHNWeUD2CLCmNT_0erX9-4X_iuj_dHQZQJb2LO5vR-H1R9Rmq3lasWU-ypw7ae_0upHOamTBrvBDaw-zFM"/>
+<div>
+<p class="font-label-md text-label-md font-bold">Admin Principal</p>
+<p class="font-caption text-caption text-on-surface-variant">CEMAC Region</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[260px] flex-1 flex flex-col min-w-0">
+<!-- TopNavBar Anchor -->
+<header class="h-16 sticky top-0 bg-surface-container-low border-b border-outline-variant px-grid-margin flex justify-between items-center z-40">
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary-container" placeholder="Rechercher une transaction, un utilisateur..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg ml-xl">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high rounded-full transition-all cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high rounded-full transition-all cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">FR (CEMAC)</span>
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<div class="p-grid-margin space-y-xl">
+<!-- Dashboard Title Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Console de Supervision</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Aperçu en temps réel de l'écosystème Nkap</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm bg-surface-container-high text-secondary font-label-md text-label-md rounded-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">download</span> Exporter Rapport
+                    </button>
+<button class="px-md py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">refresh</span> Actualiser
+                    </button>
+</div>
+</div>
+<!-- Top Section: 3 Large Financial Widgets -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-grid-gutter">
+<!-- Widget 1: Valeur totale séquestrée -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between overflow-hidden relative">
+<div class="z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">Valeur totale séquestrée</p>
+<h3 class="font-display text-display text-on-surface">1,402,500 <span class="text-title-lg font-title-lg">XAF</span></h3>
+<div class="flex items-center gap-xs mt-sm text-secondary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-caption text-caption font-bold">+12.5% vs mois dernier</span>
+</div>
+</div>
+<div class="mt-lg h-16 w-full chart-gradient-cyan rounded-lg flex items-end">
+<!-- Simplified visual representation of a line chart -->
+<div class="w-full h-full flex items-end px-xs gap-1 opacity-50">
+<div class="w-full bg-secondary-fixed-dim" style="height: 40%"></div>
+<div class="w-full bg-secondary-fixed-dim" style="height: 35%"></div>
+<div class="w-full bg-secondary-fixed-dim" style="height: 50%"></div>
+<div class="w-full bg-secondary-fixed-dim" style="height: 45%"></div>
+<div class="w-full bg-secondary-fixed-dim" style="height: 60%"></div>
+<div class="w-full bg-secondary-fixed-dim" style="height: 80%"></div>
+<div class="w-full bg-secondary-fixed-dim" style="height: 70%"></div>
+<div class="w-full bg-secondary-fixed-dim" style="height: 90%"></div>
+</div>
+</div>
+</div>
+<!-- Widget 2: Cumul des commissions -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between overflow-hidden relative">
+<div class="z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">Cumul des commissions (1%)</p>
+<h3 class="font-display text-display text-primary">14,025 <span class="text-title-lg font-title-lg">XAF</span></h3>
+<div class="flex items-center gap-xs mt-sm text-primary">
+<span class="material-symbols-outlined text-sm">payments</span>
+<span class="font-caption text-caption font-bold">Collecte en temps réel</span>
+</div>
+</div>
+<div class="mt-lg h-16 w-full chart-gradient-emerald rounded-lg flex items-end">
+<div class="w-full h-full flex items-end px-xs gap-1 opacity-50">
+<div class="w-full bg-primary-fixed-dim" style="height: 20%"></div>
+<div class="w-full bg-primary-fixed-dim" style="height: 30%"></div>
+<div class="w-full bg-primary-fixed-dim" style="height: 40%"></div>
+<div class="w-full bg-primary-fixed-dim" style="height: 55%"></div>
+<div class="w-full bg-primary-fixed-dim" style="height: 65%"></div>
+<div class="w-full bg-primary-fixed-dim" style="height: 75%"></div>
+<div class="w-full bg-primary-fixed-dim" style="height: 85%"></div>
+<div class="w-full bg-primary-fixed-dim" style="height: 100%"></div>
+</div>
+</div>
+</div>
+<!-- Widget 3: Cumul des pénalités -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between overflow-hidden relative">
+<div class="z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">Cumul des pénalités (60%)</p>
+<h3 class="font-display text-display text-tertiary">84,150 <span class="text-title-lg font-title-lg">XAF</span></h3>
+<div class="flex items-center gap-xs mt-sm text-tertiary">
+<span class="material-symbols-outlined text-sm">gavel</span>
+<span class="font-caption text-caption font-bold">Ruptures de contrat</span>
+</div>
+</div>
+<div class="mt-lg h-16 w-full chart-gradient-magenta rounded-lg flex items-end">
+<div class="w-full h-full flex items-end px-xs gap-1 opacity-50">
+<div class="w-full bg-tertiary-fixed-dim" style="height: 100%"></div>
+<div class="w-full bg-tertiary-fixed-dim" style="height: 40%"></div>
+<div class="w-full bg-tertiary-fixed-dim" style="height: 10%"></div>
+<div class="w-full bg-tertiary-fixed-dim" style="height: 60%"></div>
+<div class="w-full bg-tertiary-fixed-dim" style="height: 20%"></div>
+<div class="w-full bg-tertiary-fixed-dim" style="height: 90%"></div>
+<div class="w-full bg-tertiary-fixed-dim" style="height: 50%"></div>
+<div class="w-full bg-tertiary-fixed-dim" style="height: 70%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Section: Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Dernières tontines - Zone CEMAC</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Flux des tontines actives et en attente</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="font-label-md text-label-md text-on-surface-variant mr-xs">Filtres pays :</span>
+<button class="px-md py-1 rounded-full border border-primary bg-primary-container text-on-primary-container font-label-md text-label-md">Cameroun</button>
+<button class="px-md py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors">Gabon</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Nom</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Pays</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-center">Membres</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-right">Montant Total</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">Statut</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md">
+<div class="font-title-lg text-title-lg text-on-surface">Tontine des Entrepreneurs Douala</div>
+<div class="font-caption text-caption text-on-surface-variant">ID: 459021</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">public</span>
+<span class="font-body-md text-body-md">Cameroun</span>
+</div>
+</td>
+<td class="px-lg py-md text-center">
+<span class="font-body-md text-body-md">12 / 15</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="font-title-lg text-title-lg font-bold">450,000 XAF</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md">Actif</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md">
+<div class="font-title-lg text-title-lg text-on-surface">Libreville Invest Club</div>
+<div class="font-caption text-caption text-on-surface-variant">ID: 459034</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">public</span>
+<span class="font-body-md text-body-md">Gabon</span>
+</div>
+</td>
+<td class="px-lg py-md text-center">
+<span class="font-body-md text-body-md">08 / 10</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="font-title-lg text-title-lg font-bold">280,000 XAF</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">En attente</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md">
+<div class="font-title-lg text-title-lg text-on-surface">Marché Central Yaoundé</div>
+<div class="font-caption text-caption text-on-surface-variant">ID: 459102</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">public</span>
+<span class="font-body-md text-body-md">Cameroun</span>
+</div>
+</td>
+<td class="px-lg py-md text-center">
+<span class="font-body-md text-body-md">24 / 25</span>
+</td>
+<td class="px-lg py-md text-right">
+<div class="font-title-lg text-title-lg font-bold">672,500 XAF</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-md py-xs rounded-full bg-error-container text-on-error-container font-label-md text-label-md">Alerte</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-surface-container-low flex justify-between items-center border-t border-outline-variant">
+<span class="font-caption text-caption text-on-surface-variant">Affichage de 1 à 3 sur 1,240 tontines</span>
+<div class="flex gap-sm">
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded-lg hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary rounded-lg font-label-md text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md">3</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded-lg hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Asymmetric Grid: Secondary Insights -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-grid-gutter">
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg glass-panel">
+<div class="flex justify-between items-start mb-lg">
+<h4 class="font-title-lg text-title-lg text-on-surface">Activité Régionale CEMAC</h4>
+<span class="material-symbols-outlined text-on-surface-variant cursor-help">info</span>
+</div>
+<div class="aspect-video relative rounded-lg bg-surface-container overflow-hidden">
+<img alt="Regional Map CEMAC" class="w-full h-full object-cover opacity-80" data-alt="A stylized, clean digital map of Central Africa focusing on Cameroon and Gabon. The map is designed with a professional, data-driven aesthetic using shades of cool gray and slate. Small, pulsing emerald green data points indicate active tontine hubs in major cities like Douala and Libreville. The lighting is soft and global, highlighting the region's financial connectivity within the Nkap ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoRu_UB4KftW35OKIUxCPM6XSqCk8sM9gGu-5oEBkAo5g6SEC-FT5tt1wm7ZCDRnzd2kiiFBXMN0MhDNRq74Gbnp_PPLSHOLGn73qZKXfenwWwMhEveq6NZPVI68UhFKBc5aV2QJdn14Y1cW5btfny-nbLxIWyNCAOBNDsLnN8o_aPsqi6TPMZUn3kXOqY2Hwmw3W90iiS2zgcMhYgN1T--siAFzDM-N-eXV5BfpoFd8TuQVXqBknkLnSy_XRu6-nOrkiQ54apEEQ"/>
+<div class="absolute top-4 left-4 bg-white/90 p-md rounded-lg shadow-sm border border-outline-variant">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-label-md text-label-md">Hub Principal: Douala</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-label-md text-label-md">Hub Croissant: Libreville</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col">
+<h4 class="font-title-lg text-title-lg text-on-surface mb-lg">Analyses de Fraude</h4>
+<div class="flex-1 space-y-md">
+<div class="p-md rounded-lg bg-error-container/20 border border-error/10 flex items-start gap-md">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-error">Anomalie Détectée</p>
+<p class="font-caption text-caption text-on-surface-variant">Tontine #459102 : Retraits inhabituels</p>
+</div>
+</div>
+<div class="p-md rounded-lg bg-surface-container flex items-start gap-md">
+<span class="material-symbols-outlined text-primary mt-0.5">verified_user</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Vérification KYC</p>
+<p class="font-caption text-caption text-on-surface-variant">42 nouveaux dossiers validés ce jour</p>
+</div>
+</div>
+<div class="mt-auto pt-lg">
+<div class="w-full h-32 relative flex items-end justify-between px-md">
+<div class="w-8 bg-tertiary-container/30 rounded-t-sm h-[40%]"></div>
+<div class="w-8 bg-tertiary-container/30 rounded-t-sm h-[60%]"></div>
+<div class="w-8 bg-tertiary-container/30 rounded-t-sm h-[90%]"></div>
+<div class="w-8 bg-tertiary rounded-t-sm h-[20%]"></div>
+</div>
+<p class="text-center font-caption text-caption text-on-surface-variant mt-sm">Taux de risque global : 0.04%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Global Action -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined">add_moderator</span>
+</button>
+<script>
+        // Micro-interaction for widget hover
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-md');
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-md');
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simple mock for "Refreshing" state
+        const refreshBtn = document.querySelector('button .material-symbols-outlined:contains("refresh")')?.parentElement;
+        if(refreshBtn) {
+            refreshBtn.addEventListener('click', () => {
+                const icon = refreshBtn.querySelector('.material-symbols-outlined');
+                icon.style.transition = 'transform 0.5s ease';
+                icon.style.transform = 'rotate(360deg)';
+                setTimeout(() => { icon.style.transform = 'rotate(0deg)'; }, 500);
+            });
+        }
+    </script>
+</body></html>
